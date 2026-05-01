@@ -1,0 +1,399 @@
+namespace CarRental;
+
+partial class LoginForm
+{
+    private System.ComponentModel.IContainer components = null;
+    private System.Windows.Forms.Panel pnlLeft;
+    private System.Windows.Forms.Panel pnlRight;
+    private System.Windows.Forms.PictureBox picLogo;
+    private System.Windows.Forms.Label lblAppName;
+    private System.Windows.Forms.Label lblAppSub;
+    private System.Windows.Forms.Panel pnlLoginFields;
+    private System.Windows.Forms.Label lblSsn;
+    private System.Windows.Forms.TextBox txtSSN;
+    private System.Windows.Forms.Label lblPassword;
+    private System.Windows.Forms.TextBox txtPassword;
+    private System.Windows.Forms.Button btnLogin;
+    private System.Windows.Forms.Label lblWelcome;
+    private System.Windows.Forms.Label lblSubText;
+    private System.Windows.Forms.Panel pnlCard1;
+    private System.Windows.Forms.Panel pnlCard2;
+    private System.Windows.Forms.Panel pnlCard3;
+    private System.Windows.Forms.Panel pnlIcon1;
+    private System.Windows.Forms.Panel pnlIcon2;
+    private System.Windows.Forms.Panel pnlIcon3;
+    private System.Windows.Forms.Label lblCard1Title;
+    private System.Windows.Forms.Label lblCard1Sub;
+    private System.Windows.Forms.Label lblCard2Title;
+    private System.Windows.Forms.Label lblCard2Sub;
+    private System.Windows.Forms.Label lblCard3Title;
+    private System.Windows.Forms.Label lblCard3Sub;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        pnlLeft = new Panel();
+        pnlLoginFields = new Panel();
+        btnLogin = new Button();
+        txtPassword = new TextBox();
+        lblPassword = new Label();
+        txtSSN = new TextBox();
+        lblSsn = new Label();
+        lblAppSub = new Label();
+        lblAppName = new Label();
+        picLogo = new PictureBox();
+        pnlRight = new Panel();
+        pnlCard3 = new Panel();
+        lblCard3Sub = new Label();
+        lblCard3Title = new Label();
+        pnlIcon3 = new Panel();
+        pnlCard2 = new Panel();
+        lblCard2Sub = new Label();
+        lblCard2Title = new Label();
+        pnlIcon2 = new Panel();
+        pnlCard1 = new Panel();
+        lblCard1Sub = new Label();
+        lblCard1Title = new Label();
+        pnlIcon1 = new Panel();
+        lblSubText = new Label();
+        lblWelcome = new Label();
+        pnlLeft.SuspendLayout();
+        pnlLoginFields.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
+        pnlRight.SuspendLayout();
+        pnlCard3.SuspendLayout();
+        pnlCard2.SuspendLayout();
+        pnlCard1.SuspendLayout();
+        SuspendLayout();
+        // 
+        // pnlLeft
+        // 
+        pnlLeft.BackColor = Color.FromArgb(45, 27, 105);
+        pnlLeft.Controls.Add(pnlLoginFields);
+        pnlLeft.Controls.Add(lblAppSub);
+        pnlLeft.Controls.Add(lblAppName);
+        pnlLeft.Controls.Add(picLogo);
+        pnlLeft.Dock = DockStyle.Left;
+        pnlLeft.Location = new Point(0, 0);
+        pnlLeft.Margin = new Padding(3, 4, 3, 4);
+        pnlLeft.Name = "pnlLeft";
+        pnlLeft.Size = new Size(320, 613);
+        pnlLeft.TabIndex = 0;
+        // 
+        // pnlLoginFields
+        // 
+        pnlLoginFields.AutoSize = true;
+        pnlLoginFields.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+        pnlLoginFields.Controls.Add(btnLogin);
+        pnlLoginFields.Controls.Add(txtPassword);
+        pnlLoginFields.Controls.Add(lblPassword);
+        pnlLoginFields.Controls.Add(txtSSN);
+        pnlLoginFields.Controls.Add(lblSsn);
+        pnlLoginFields.Location = new Point(34, 243);
+        pnlLoginFields.Margin = new Padding(3, 4, 3, 4);
+        pnlLoginFields.Name = "pnlLoginFields";
+        pnlLoginFields.Size = new Size(254, 212);
+        pnlLoginFields.TabIndex = 3;
+        // 
+        // btnLogin
+        // 
+        btnLogin.BackColor = Color.FromArgb(216, 90, 48);
+        btnLogin.Cursor = Cursors.Hand;
+        btnLogin.FlatAppearance.BorderSize = 0;
+        btnLogin.FlatStyle = FlatStyle.Flat;
+        btnLogin.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+        btnLogin.ForeColor = Color.White;
+        btnLogin.Location = new Point(0, 157);
+        btnLogin.Margin = new Padding(3, 4, 3, 4);
+        btnLogin.Name = "btnLogin";
+        btnLogin.Size = new Size(251, 51);
+        btnLogin.TabIndex = 4;
+        btnLogin.Text = "Sign In";
+        btnLogin.UseVisualStyleBackColor = false;
+        btnLogin.Click += btnLogin_Click;
+        // 
+        // txtPassword
+        // 
+        txtPassword.BackColor = Color.FromArgb(60, 40, 120);
+        txtPassword.BorderStyle = BorderStyle.FixedSingle;
+        txtPassword.Font = new Font("Segoe UI", 11F);
+        txtPassword.ForeColor = Color.FromArgb(237, 233, 254);
+        txtPassword.Location = new Point(0, 104);
+        txtPassword.Margin = new Padding(3, 4, 3, 4);
+        txtPassword.Name = "txtPassword";
+        txtPassword.PasswordChar = '*';
+        txtPassword.Size = new Size(251, 32);
+        txtPassword.TabIndex = 3;
+        // 
+        // lblPassword
+        // 
+        lblPassword.AutoSize = true;
+        lblPassword.Font = new Font("Segoe UI", 9F);
+        lblPassword.ForeColor = Color.FromArgb(167, 139, 250);
+        lblPassword.Location = new Point(0, 77);
+        lblPassword.Name = "lblPassword";
+        lblPassword.Size = new Size(70, 20);
+        lblPassword.TabIndex = 2;
+        lblPassword.Text = "Password";
+        // 
+        // txtSSN
+        // 
+        txtSSN.BackColor = Color.FromArgb(60, 40, 120);
+        txtSSN.BorderStyle = BorderStyle.FixedSingle;
+        txtSSN.Font = new Font("Segoe UI", 11F);
+        txtSSN.ForeColor = Color.FromArgb(237, 233, 254);
+        txtSSN.Location = new Point(0, 27);
+        txtSSN.Margin = new Padding(3, 4, 3, 4);
+        txtSSN.Name = "txtSSN";
+        txtSSN.Size = new Size(251, 32);
+        txtSSN.TabIndex = 1;
+        // 
+        // lblSsn
+        // 
+        lblSsn.AutoSize = true;
+        lblSsn.Font = new Font("Segoe UI", 9F);
+        lblSsn.ForeColor = Color.FromArgb(167, 139, 250);
+        lblSsn.Location = new Point(0, 0);
+        lblSsn.Name = "lblSsn";
+        lblSsn.Size = new Size(121, 20);
+        lblSsn.TabIndex = 0;
+        lblSsn.Text = "SSN or Admin ID";
+        // 
+        // lblAppSub
+        // 
+        lblAppSub.Font = new Font("Segoe UI", 10F);
+        lblAppSub.ForeColor = Color.FromArgb(167, 139, 250);
+        lblAppSub.Location = new Point(23, 184);
+        lblAppSub.Name = "lblAppSub";
+        lblAppSub.Size = new Size(274, 27);
+        lblAppSub.TabIndex = 2;
+        lblAppSub.Text = "Car Rental Management";
+        lblAppSub.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // lblAppName
+        // 
+        lblAppName.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+        lblAppName.ForeColor = Color.FromArgb(237, 233, 254);
+        lblAppName.Location = new Point(23, 123);
+        lblAppName.Name = "lblAppName";
+        lblAppName.Size = new Size(274, 56);
+        lblAppName.TabIndex = 1;
+        lblAppName.Text = "DriveBase";
+        lblAppName.TextAlign = ContentAlignment.MiddleCenter;
+        // 
+        // picLogo
+        // 
+        picLogo.Location = new Point(129, 40);
+        picLogo.Margin = new Padding(3, 4, 3, 4);
+        picLogo.Name = "picLogo";
+        picLogo.Size = new Size(62, 72);
+        picLogo.SizeMode = PictureBoxSizeMode.Zoom;
+        picLogo.TabIndex = 0;
+        picLogo.TabStop = false;
+        // 
+        // pnlRight
+        // 
+        pnlRight.BackColor = Color.FromArgb(248, 247, 255);
+        pnlRight.Controls.Add(pnlCard3);
+        pnlRight.Controls.Add(pnlCard2);
+        pnlRight.Controls.Add(pnlCard1);
+        pnlRight.Controls.Add(lblSubText);
+        pnlRight.Controls.Add(lblWelcome);
+        pnlRight.Dock = DockStyle.Fill;
+        pnlRight.Location = new Point(320, 0);
+        pnlRight.Margin = new Padding(3, 4, 3, 4);
+        pnlRight.Name = "pnlRight";
+        pnlRight.Size = new Size(480, 613);
+        pnlRight.TabIndex = 1;
+        // 
+        // pnlCard3
+        // 
+        pnlCard3.BackColor = Color.White;
+        pnlCard3.BorderStyle = BorderStyle.FixedSingle;
+        pnlCard3.Controls.Add(lblCard3Sub);
+        pnlCard3.Controls.Add(lblCard3Title);
+        pnlCard3.Controls.Add(pnlIcon3);
+        pnlCard3.Location = new Point(34, 347);
+        pnlCard3.Margin = new Padding(3, 4, 3, 4);
+        pnlCard3.Name = "pnlCard3";
+        pnlCard3.Size = new Size(423, 74);
+        pnlCard3.TabIndex = 4;
+        // 
+        // lblCard3Sub
+        // 
+        lblCard3Sub.AutoSize = true;
+        lblCard3Sub.Font = new Font("Segoe UI", 9F);
+        lblCard3Sub.ForeColor = Color.FromArgb(107, 114, 128);
+        lblCard3Sub.Location = new Point(59, 37);
+        lblCard3Sub.Name = "lblCard3Sub";
+        lblCard3Sub.Size = new Size(192, 20);
+        lblCard3Sub.TabIndex = 2;
+        lblCard3Sub.Text = "Settle outstanding balances";
+        // 
+        // lblCard3Title
+        // 
+        lblCard3Title.AutoSize = true;
+        lblCard3Title.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblCard3Title.ForeColor = Color.FromArgb(30, 27, 75);
+        lblCard3Title.Location = new Point(59, 11);
+        lblCard3Title.Name = "lblCard3Title";
+        lblCard3Title.Size = new Size(139, 20);
+        lblCard3Title.TabIndex = 1;
+        lblCard3Title.Text = "Pending Payments";
+        // 
+        // pnlIcon3
+        // 
+        pnlIcon3.BackColor = Color.FromArgb(238, 237, 254);
+        pnlIcon3.Location = new Point(14, 16);
+        pnlIcon3.Margin = new Padding(3, 4, 3, 4);
+        pnlIcon3.Name = "pnlIcon3";
+        pnlIcon3.Size = new Size(37, 43);
+        pnlIcon3.TabIndex = 0;
+        // 
+        // pnlCard2
+        // 
+        pnlCard2.BackColor = Color.White;
+        pnlCard2.BorderStyle = BorderStyle.FixedSingle;
+        pnlCard2.Controls.Add(lblCard2Sub);
+        pnlCard2.Controls.Add(lblCard2Title);
+        pnlCard2.Controls.Add(pnlIcon2);
+        pnlCard2.Location = new Point(34, 253);
+        pnlCard2.Margin = new Padding(3, 4, 3, 4);
+        pnlCard2.Name = "pnlCard2";
+        pnlCard2.Size = new Size(423, 74);
+        pnlCard2.TabIndex = 3;
+        // 
+        // lblCard2Sub
+        // 
+        lblCard2Sub.AutoSize = true;
+        lblCard2Sub.Font = new Font("Segoe UI", 9F);
+        lblCard2Sub.ForeColor = Color.FromArgb(107, 114, 128);
+        lblCard2Sub.Location = new Point(59, 37);
+        lblCard2Sub.Name = "lblCard2Sub";
+        lblCard2Sub.Size = new Size(168, 20);
+        lblCard2Sub.TabIndex = 2;
+        lblCard2Sub.Text = "View active & past rentals";
+        // 
+        // lblCard2Title
+        // 
+        lblCard2Title.AutoSize = true;
+        lblCard2Title.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblCard2Title.ForeColor = Color.FromArgb(30, 27, 75);
+        lblCard2Title.Location = new Point(59, 11);
+        lblCard2Title.Name = "lblCard2Title";
+        lblCard2Title.Size = new Size(87, 20);
+        lblCard2Title.TabIndex = 1;
+        lblCard2Title.Text = "My Rentals";
+        // 
+        // pnlIcon2
+        // 
+        pnlIcon2.BackColor = Color.FromArgb(238, 237, 254);
+        pnlIcon2.Location = new Point(14, 16);
+        pnlIcon2.Margin = new Padding(3, 4, 3, 4);
+        pnlIcon2.Name = "pnlIcon2";
+        pnlIcon2.Size = new Size(37, 43);
+        pnlIcon2.TabIndex = 0;
+        // 
+        // pnlCard1
+        // 
+        pnlCard1.BackColor = Color.White;
+        pnlCard1.BorderStyle = BorderStyle.FixedSingle;
+        pnlCard1.Controls.Add(lblCard1Sub);
+        pnlCard1.Controls.Add(lblCard1Title);
+        pnlCard1.Controls.Add(pnlIcon1);
+        pnlCard1.Location = new Point(34, 160);
+        pnlCard1.Margin = new Padding(3, 4, 3, 4);
+        pnlCard1.Name = "pnlCard1";
+        pnlCard1.Size = new Size(423, 74);
+        pnlCard1.TabIndex = 2;
+        // 
+        // lblCard1Sub
+        // 
+        lblCard1Sub.AutoSize = true;
+        lblCard1Sub.Font = new Font("Segoe UI", 9F);
+        lblCard1Sub.ForeColor = Color.FromArgb(107, 114, 128);
+        lblCard1Sub.Location = new Point(59, 37);
+        lblCard1Sub.Name = "lblCard1Sub";
+        lblCard1Sub.Size = new Size(193, 20);
+        lblCard1Sub.TabIndex = 2;
+        lblCard1Sub.Text = "Browse & book available cars";
+        // 
+        // lblCard1Title
+        // 
+        lblCard1Title.AutoSize = true;
+        lblCard1Title.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblCard1Title.ForeColor = Color.FromArgb(30, 27, 75);
+        lblCard1Title.Location = new Point(59, 11);
+        lblCard1Title.Name = "lblCard1Title";
+        lblCard1Title.Size = new Size(107, 20);
+        lblCard1Title.TabIndex = 1;
+        lblCard1Title.Text = "Rent a Vehicle";
+        // 
+        // pnlIcon1
+        // 
+        pnlIcon1.BackColor = Color.FromArgb(238, 237, 254);
+        pnlIcon1.Location = new Point(14, 16);
+        pnlIcon1.Margin = new Padding(3, 4, 3, 4);
+        pnlIcon1.Name = "pnlIcon1";
+        pnlIcon1.Size = new Size(37, 43);
+        pnlIcon1.TabIndex = 0;
+        // 
+        // lblSubText
+        // 
+        lblSubText.AutoSize = true;
+        lblSubText.Font = new Font("Segoe UI", 10F);
+        lblSubText.ForeColor = Color.FromArgb(107, 114, 128);
+        lblSubText.Location = new Point(34, 91);
+        lblSubText.Name = "lblSubText";
+        lblSubText.Size = new Size(241, 23);
+        lblSubText.TabIndex = 1;
+        lblSubText.Text = "Sign in to access your account";
+        // 
+        // lblWelcome
+        // 
+        lblWelcome.AutoSize = true;
+        lblWelcome.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+        lblWelcome.ForeColor = Color.FromArgb(30, 27, 75);
+        lblWelcome.Location = new Point(34, 40);
+        lblWelcome.Name = "lblWelcome";
+        lblWelcome.Size = new Size(203, 37);
+        lblWelcome.TabIndex = 0;
+        lblWelcome.Text = "Welcome back";
+        // 
+        // LoginForm
+        // 
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(45, 27, 105);
+        ClientSize = new Size(800, 613);
+        Controls.Add(pnlRight);
+        Controls.Add(pnlLeft);
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        Margin = new Padding(3, 4, 3, 4);
+        Name = "LoginForm";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "DriveBase — Car Rental System";
+        pnlLeft.ResumeLayout(false);
+        pnlLeft.PerformLayout();
+        pnlLoginFields.ResumeLayout(false);
+        pnlLoginFields.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
+        pnlRight.ResumeLayout(false);
+        pnlRight.PerformLayout();
+        pnlCard3.ResumeLayout(false);
+        pnlCard3.PerformLayout();
+        pnlCard2.ResumeLayout(false);
+        pnlCard2.PerformLayout();
+        pnlCard1.ResumeLayout(false);
+        pnlCard1.PerformLayout();
+        ResumeLayout(false);
+    }
+}

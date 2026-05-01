@@ -1,0 +1,190 @@
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace CarRental;
+
+partial class CustomersControl
+{
+    private System.ComponentModel.IContainer components = null;
+    private Panel pnlTopBar;
+    private Label lblTitle;
+    private Button btnAddCustomer;
+    private Panel pnlSearch;
+    private TextBox txtSearch;
+    private Button btnSearch;
+    private Panel pnlContent;
+    private Panel pnlGrid;
+    private DataGridView dgvCustomers;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        pnlTopBar = new Panel();
+        btnAddCustomer = new Button();
+        lblTitle = new Label();
+        pnlSearch = new Panel();
+        btnSearch = new Button();
+        txtSearch = new TextBox();
+        pnlContent = new Panel();
+        pnlGrid = new Panel();
+        dgvCustomers = new DataGridView();
+        panel1 = new Panel();
+        pnlTopBar.SuspendLayout();
+        pnlSearch.SuspendLayout();
+        pnlContent.SuspendLayout();
+        pnlGrid.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvCustomers).BeginInit();
+        SuspendLayout();
+        // 
+        // pnlTopBar
+        // 
+        pnlTopBar.BackColor = Color.White;
+        pnlTopBar.Controls.Add(btnAddCustomer);
+        pnlTopBar.Controls.Add(lblTitle);
+        pnlTopBar.Dock = DockStyle.Top;
+        pnlTopBar.Location = new Point(0, 0);
+        pnlTopBar.Margin = new Padding(3, 4, 3, 4);
+        pnlTopBar.Name = "pnlTopBar";
+        pnlTopBar.Size = new Size(1103, 73);
+        pnlTopBar.TabIndex = 0;
+        // 
+        // btnAddCustomer
+        // 
+        btnAddCustomer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnAddCustomer.BackColor = Color.FromArgb(216, 90, 48);
+        btnAddCustomer.FlatAppearance.BorderSize = 0;
+        btnAddCustomer.FlatStyle = FlatStyle.Flat;
+        btnAddCustomer.ForeColor = Color.White;
+        btnAddCustomer.Location = new Point(955, 16);
+        btnAddCustomer.Margin = new Padding(3, 4, 3, 4);
+        btnAddCustomer.Name = "btnAddCustomer";
+        btnAddCustomer.Size = new Size(137, 43);
+        btnAddCustomer.TabIndex = 1;
+        btnAddCustomer.Text = "+ Add Customer";
+        btnAddCustomer.UseVisualStyleBackColor = false;
+        btnAddCustomer.Click += btnAddCustomer_Click;
+        // 
+        // lblTitle
+        // 
+        lblTitle.AutoSize = true;
+        lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.FromArgb(30, 27, 75);
+        lblTitle.Location = new Point(21, 19);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Size = new Size(140, 35);
+        lblTitle.TabIndex = 0;
+        lblTitle.Text = "Customers";
+        // 
+        // pnlSearch
+        // 
+        pnlSearch.BackColor = Color.FromArgb(248, 247, 255);
+        pnlSearch.Controls.Add(btnSearch);
+        pnlSearch.Controls.Add(txtSearch);
+        pnlSearch.Dock = DockStyle.Top;
+        pnlSearch.Location = new Point(0, 73);
+        pnlSearch.Margin = new Padding(3, 4, 3, 4);
+        pnlSearch.Name = "pnlSearch";
+        pnlSearch.Padding = new Padding(16, 11, 16, 11);
+        pnlSearch.Size = new Size(1103, 64);
+        pnlSearch.TabIndex = 1;
+        // 
+        // btnSearch
+        // 
+        btnSearch.BackColor = Color.FromArgb(216, 90, 48);
+        btnSearch.FlatAppearance.BorderSize = 0;
+        btnSearch.FlatStyle = FlatStyle.Flat;
+        btnSearch.ForeColor = Color.White;
+        btnSearch.Location = new Point(327, 11);
+        btnSearch.Margin = new Padding(3, 4, 3, 4);
+        btnSearch.Name = "btnSearch";
+        btnSearch.Size = new Size(89, 37);
+        btnSearch.TabIndex = 1;
+        btnSearch.Text = "Search";
+        btnSearch.UseVisualStyleBackColor = false;
+        btnSearch.Click += btnSearch_Click;
+        // 
+        // txtSearch
+        // 
+        txtSearch.BorderStyle = BorderStyle.FixedSingle;
+        txtSearch.Location = new Point(16, 15);
+        txtSearch.Margin = new Padding(3, 4, 3, 4);
+        txtSearch.Name = "txtSearch";
+        txtSearch.PlaceholderText = "Search name, email, SSN...";
+        txtSearch.Size = new Size(297, 27);
+        txtSearch.TabIndex = 0;
+        // 
+        // pnlContent
+        // 
+        pnlContent.BackColor = Color.FromArgb(248, 247, 255);
+        pnlContent.Controls.Add(pnlGrid);
+        pnlContent.Dock = DockStyle.Fill;
+        pnlContent.Location = new Point(0, 137);
+        pnlContent.Margin = new Padding(3, 4, 3, 4);
+        pnlContent.Name = "pnlContent";
+        pnlContent.Padding = new Padding(16, 5, 16, 19);
+        pnlContent.Size = new Size(1103, 770);
+        pnlContent.TabIndex = 2;
+        // 
+        // pnlGrid
+        // 
+        pnlGrid.BackColor = Color.White;
+        pnlGrid.Controls.Add(panel1);
+        pnlGrid.Controls.Add(dgvCustomers);
+        pnlGrid.Dock = DockStyle.Fill;
+        pnlGrid.Location = new Point(16, 5);
+        pnlGrid.Margin = new Padding(3, 4, 3, 4);
+        pnlGrid.Name = "pnlGrid";
+        pnlGrid.Size = new Size(1071, 746);
+        pnlGrid.TabIndex = 0;
+        // 
+        // dgvCustomers
+        // 
+        dgvCustomers.ColumnHeadersHeight = 29;
+        dgvCustomers.Dock = DockStyle.Fill;
+        dgvCustomers.Location = new Point(0, 0);
+        dgvCustomers.Margin = new Padding(3, 4, 3, 4);
+        dgvCustomers.Name = "dgvCustomers";
+        dgvCustomers.RowHeadersWidth = 51;
+        dgvCustomers.Size = new Size(1071, 746);
+        dgvCustomers.TabIndex = 0;
+        dgvCustomers.CellClick += dgvCustomers_CellClick;
+        // 
+        // panel1
+        // 
+        panel1.Dock = DockStyle.Bottom;
+        panel1.Location = new Point(0, 687);
+        panel1.Name = "panel1";
+        panel1.Size = new Size(1071, 59);
+        panel1.TabIndex = 1;
+        // 
+        // CustomersControl
+        // 
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(248, 247, 255);
+        Controls.Add(pnlContent);
+        Controls.Add(pnlSearch);
+        Controls.Add(pnlTopBar);
+        Margin = new Padding(3, 4, 3, 4);
+        Name = "CustomersControl";
+        Size = new Size(1103, 907);
+        pnlTopBar.ResumeLayout(false);
+        pnlTopBar.PerformLayout();
+        pnlSearch.ResumeLayout(false);
+        pnlSearch.PerformLayout();
+        pnlContent.ResumeLayout(false);
+        pnlGrid.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)dgvCustomers).EndInit();
+        ResumeLayout(false);
+    }
+
+    private Panel panel1;
+}
