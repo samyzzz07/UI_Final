@@ -41,6 +41,7 @@ public class SuppliersDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {
@@ -64,6 +65,7 @@ public class SuppliersDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {
@@ -85,6 +87,7 @@ public class SuppliersDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {

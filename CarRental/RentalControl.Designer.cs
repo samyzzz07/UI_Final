@@ -10,6 +10,8 @@ partial class RentalControl
     private Label lblTitle;
     private Label lblSubtitle;
     private Panel pnlMain;
+    private Panel pnlActions;
+    private Button btnSelect;
     private Panel pnlLeft;
     private Panel pnlCustomer;
     private Label lblCustomerSection;
@@ -53,7 +55,6 @@ partial class RentalControl
     private void InitializeComponent()
     {
         pnlTopBar = new Panel();
-        lblSubtitle = new Label();
         lblTitle = new Label();
         pnlMain = new Panel();
         pnlRight = new Panel();
@@ -72,6 +73,8 @@ partial class RentalControl
         lblVehicleVal = new Label();
         lblSummaryTitle = new Label();
         pnlLeft = new Panel();
+        pnlActions = new Panel();
+        btnSelect = new Button();
         pnlVehicles = new Panel();
         dgvAvailable = new DataGridView();
         lblVehiclesSection = new Label();
@@ -91,6 +94,7 @@ partial class RentalControl
         pnlRight.SuspendLayout();
         pnlSummary.SuspendLayout();
         pnlLeft.SuspendLayout();
+        pnlActions.SuspendLayout();
         pnlVehicles.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvAvailable).BeginInit();
         pnlCustomer.SuspendLayout();
@@ -99,7 +103,6 @@ partial class RentalControl
         // pnlTopBar
         // 
         pnlTopBar.BackColor = Color.White;
-        pnlTopBar.Controls.Add(lblSubtitle);
         pnlTopBar.Controls.Add(lblTitle);
         pnlTopBar.Dock = DockStyle.Top;
         pnlTopBar.Location = new Point(0, 0);
@@ -108,23 +111,12 @@ partial class RentalControl
         pnlTopBar.Size = new Size(1103, 73);
         pnlTopBar.TabIndex = 0;
         // 
-        // lblSubtitle
-        // 
-        lblSubtitle.AutoSize = true;
-        lblSubtitle.Font = new Font("Segoe UI", 9F);
-        lblSubtitle.ForeColor = Color.FromArgb(124, 58, 237);
-        lblSubtitle.Location = new Point(21, 45);
-        lblSubtitle.Name = "lblSubtitle";
-        lblSubtitle.Size = new Size(134, 20);
-        lblSubtitle.TabIndex = 1;
-        lblSubtitle.Text = "Complete all fields";
-        // 
         // lblTitle
         // 
         lblTitle.AutoSize = true;
         lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
         lblTitle.ForeColor = Color.FromArgb(30, 27, 75);
-        lblTitle.Location = new Point(21, 13);
+        lblTitle.Location = new Point(16, 22);
         lblTitle.Name = "lblTitle";
         lblTitle.Size = new Size(150, 35);
         lblTitle.TabIndex = 0;
@@ -322,6 +314,7 @@ partial class RentalControl
         // 
         // pnlLeft
         // 
+        pnlLeft.Controls.Add(pnlActions);
         pnlLeft.Controls.Add(pnlVehicles);
         pnlLeft.Controls.Add(pnlCustomer);
         pnlLeft.Dock = DockStyle.Left;
@@ -331,6 +324,32 @@ partial class RentalControl
         pnlLeft.Padding = new Padding(0, 0, 11, 0);
         pnlLeft.Size = new Size(640, 796);
         pnlLeft.TabIndex = 0;
+        // 
+        // pnlActions
+        // 
+        pnlActions.BackColor = Color.White;
+        pnlActions.Controls.Add(btnSelect);
+        pnlActions.Dock = DockStyle.Bottom;
+        pnlActions.Location = new Point(0, 742);
+        pnlActions.Name = "pnlActions";
+        pnlActions.Padding = new Padding(8);
+        pnlActions.Size = new Size(629, 54);
+        pnlActions.TabIndex = 2;
+        // 
+        // btnSelect
+        // 
+        btnSelect.BackColor = Color.FromArgb(216, 90, 48);
+        btnSelect.Enabled = false;
+        btnSelect.FlatStyle = FlatStyle.Flat;
+        btnSelect.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        btnSelect.ForeColor = Color.White;
+        btnSelect.Location = new Point(8, 0);
+        btnSelect.Name = "btnSelect";
+        btnSelect.Size = new Size(150, 44);
+        btnSelect.TabIndex = 0;
+        btnSelect.Text = "✓ Select Vehicle";
+        btnSelect.UseVisualStyleBackColor = false;
+        btnSelect.Click += btnSelect_Click;
         // 
         // pnlVehicles
         // 
@@ -349,12 +368,11 @@ partial class RentalControl
         // dgvAvailable
         // 
         dgvAvailable.ColumnHeadersHeight = 29;
-        dgvAvailable.Dock = DockStyle.Fill;
-        dgvAvailable.Location = new Point(16, 19);
+        dgvAvailable.Location = new Point(16, 47);
         dgvAvailable.Margin = new Padding(3, 4, 3, 4);
         dgvAvailable.Name = "dgvAvailable";
         dgvAvailable.RowHeadersWidth = 51;
-        dgvAvailable.Size = new Size(595, 583);
+        dgvAvailable.Size = new Size(595, 514);
         dgvAvailable.TabIndex = 1;
         dgvAvailable.CellClick += dgvAvailable_CellClick;
         // 
@@ -518,6 +536,7 @@ partial class RentalControl
         pnlSummary.ResumeLayout(false);
         pnlSummary.PerformLayout();
         pnlLeft.ResumeLayout(false);
+        pnlActions.ResumeLayout(false);
         pnlVehicles.ResumeLayout(false);
         pnlVehicles.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dgvAvailable).EndInit();

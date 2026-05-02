@@ -12,7 +12,10 @@ public partial class SuppliersControl : UserControl
     {
         InitializeComponent();
         Load += SuppliersControl_Load;
+        DataRefreshNotifier.DataChanged += HandleDataChanged;
+        Disposed += (_, _) => DataRefreshNotifier.DataChanged -= HandleDataChanged;
     }
+    
 
     private void SuppliersControl_Load(object sender, EventArgs e)
     {
@@ -24,6 +27,22 @@ public partial class SuppliersControl : UserControl
         dgvSuppliers.DataSource = db.GetAllSuppliers();
         ApplyGridConfiguration();
         EnsureActionColumns();
+    }
+
+    private void HandleDataChanged()
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (InvokeRequired)
+        {
+            BeginInvoke((Action)LoadSuppliers);
+            return;
+        }
+
+        LoadSuppliers();
     }
 
     private void ApplyGridConfiguration()
@@ -41,29 +60,7 @@ public partial class SuppliersControl : UserControl
 
     private void EnsureActionColumns()
     {
-        if (dgvSuppliers.Columns["colEdit"] == null)
-        {
-            dgvSuppliers.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "colEdit",
-                HeaderText = string.Empty,
-                Text = "Edit",
-                UseColumnTextForButtonValue = true,
-                Width = 70
-            });
-        }
-
-        if (dgvSuppliers.Columns["colDelete"] == null)
-        {
-            dgvSuppliers.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "colDelete",
-                HeaderText = string.Empty,
-                Text = "Delete",
-                UseColumnTextForButtonValue = true,
-                Width = 70
-            });
-        }
+        // Action buttons are now outside the grid
     }
 
     private void SetHeaderIfExists(string columnName, string headerText)
@@ -77,47 +74,81 @@ public partial class SuppliersControl : UserControl
     private void btnAddSupplier_Click(object sender, EventArgs e)
     {
         using var form = new SupplierEditForm(0);
-        if (form.ShowDialog() == DialogResult.OK)
+        form.ShowDialog();
+    }
+
+    private void dgvSuppliers_SelectionChanged(object sender, EventArgs e)
+    {
+        var hasSelection = dgvSuppliers.SelectedRows.Count > 0;
+        if (btnEdit != null)
         {
-            LoadSuppliers();
+            btnEdit.Enabled = hasSelection;
+        }
+
+        if (btnDelete != null)
+        {
+            btnDelete.Enabled = hasSelection;
         }
     }
 
     private void dgvSuppliers_CellClick(object sender, DataGridViewCellEventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        UpdateActionButtonsState();
+    }
+
+    private void UpdateActionButtonsState()
+    {
+        var hasSelection = dgvSuppliers.SelectedRows.Count > 0;
+        if (btnEdit != null)
+        {
+            btnEdit.Enabled = hasSelection;
+        }
+
+        if (btnDelete != null)
+        {
+            btnDelete.Enabled = hasSelection;
+        }
+    }
+
+    private void btnEdit_Click(object sender, EventArgs e)
+    {
+        if (dgvSuppliers.SelectedRows.Count == 0)
         {
             return;
         }
 
-        var columnName = dgvSuppliers.Columns[e.ColumnIndex].Name;
-        var supplierIdValue = dgvSuppliers.Rows[e.RowIndex].Cells["SupplierID"].Value;
-        if (supplierIdValue == null || !int.TryParse(supplierIdValue.ToString(), out var supplierID))
+        var supplierIdValue = dgvSuppliers.SelectedRows[0].Cells["SupplierID"].Value;
+        if (supplierIdValue == null || !int.TryParse(supplierIdValue.ToString(), out var supplierId))
         {
             return;
         }
 
-        if (columnName == "colEdit")
-        {
-            using var form = new SupplierEditForm(supplierID);
-            if (form.ShowDialog() == DialogResult.OK)
-            {
-                LoadSuppliers();
-            }
-        }
-        else if (columnName == "colDelete")
-        {
-            var result = MessageBox.Show(
-                "Delete this supplier?",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+        using var form = new SupplierEditForm(supplierId);
+        form.ShowDialog();
+    }
 
-            if (result == DialogResult.Yes)
-            {
-                db.DeleteSupplier(supplierID);
-                LoadSuppliers();
-            }
+    private void btnDelete_Click(object sender, EventArgs e)
+    {
+        if (dgvSuppliers.SelectedRows.Count == 0)
+        {
+            return;
+        }
+
+        var supplierIdValue = dgvSuppliers.SelectedRows[0].Cells["SupplierID"].Value;
+        if (supplierIdValue == null || !int.TryParse(supplierIdValue.ToString(), out var supplierId))
+        {
+            return;
+        }
+
+        var result = MessageBox.Show(
+            "Delete this supplier?",
+            "Confirm Delete",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+
+        if (result == DialogResult.Yes)
+        {
+            db.DeleteSupplier(supplierId);
         }
     }
 }

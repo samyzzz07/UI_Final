@@ -25,6 +25,27 @@ public class ReturnsDB
         }
     }
 
+    public DataTable GetRentalDetails(int rentalID)
+    {
+        try
+        {
+            using var conn = new SqlConnection(DBHelper.ConnStr);
+            using var cmd = new SqlCommand("SELECT VehicleID, PaymentID FROM dbo.Rental WHERE RentalID = @RentalID", conn);
+            cmd.Parameters.Add("@RentalID", SqlDbType.Int).Value = rentalID;
+
+            using var adapter = new SqlDataAdapter(cmd);
+            var table = new DataTable();
+
+            conn.Open();
+            adapter.Fill(table);
+            return table;
+        }
+        catch
+        {
+            throw;
+        }
+    }
+
     public void ConfirmReturn(int rentalID, int vehicleID, int paymentID)
     {
         try
@@ -41,6 +62,7 @@ public class ReturnsDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {

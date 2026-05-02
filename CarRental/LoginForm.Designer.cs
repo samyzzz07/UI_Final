@@ -19,9 +19,9 @@ partial class LoginForm
     private System.Windows.Forms.Panel pnlCard1;
     private System.Windows.Forms.Panel pnlCard2;
     private System.Windows.Forms.Panel pnlCard3;
-    private System.Windows.Forms.Panel pnlIcon1;
-    private System.Windows.Forms.Panel pnlIcon2;
-    private System.Windows.Forms.Panel pnlIcon3;
+    private FontAwesome.Sharp.IconPictureBox pnlIcon1;
+    private FontAwesome.Sharp.IconPictureBox pnlIcon2;
+    private FontAwesome.Sharp.IconPictureBox pnlIcon3;
     private System.Windows.Forms.Label lblCard1Title;
     private System.Windows.Forms.Label lblCard1Sub;
     private System.Windows.Forms.Label lblCard2Title;
@@ -41,6 +41,7 @@ partial class LoginForm
     private void InitializeComponent()
     {
         pnlLeft = new Panel();
+        picLogo = new PictureBox();
         pnlLoginFields = new Panel();
         btnLogin = new Button();
         txtPassword = new TextBox();
@@ -49,44 +50,59 @@ partial class LoginForm
         lblSsn = new Label();
         lblAppSub = new Label();
         lblAppName = new Label();
-        picLogo = new PictureBox();
         pnlRight = new Panel();
         pnlCard3 = new Panel();
         lblCard3Sub = new Label();
         lblCard3Title = new Label();
-        pnlIcon3 = new Panel();
+        pnlIcon3 = new FontAwesome.Sharp.IconPictureBox();
         pnlCard2 = new Panel();
         lblCard2Sub = new Label();
         lblCard2Title = new Label();
-        pnlIcon2 = new Panel();
+        pnlIcon2 = new FontAwesome.Sharp.IconPictureBox();
         pnlCard1 = new Panel();
         lblCard1Sub = new Label();
         lblCard1Title = new Label();
-        pnlIcon1 = new Panel();
+        pnlIcon1 = new FontAwesome.Sharp.IconPictureBox();
         lblSubText = new Label();
         lblWelcome = new Label();
         pnlLeft.SuspendLayout();
-        pnlLoginFields.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
+        pnlLoginFields.SuspendLayout();
         pnlRight.SuspendLayout();
         pnlCard3.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)pnlIcon3).BeginInit();
         pnlCard2.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)pnlIcon2).BeginInit();
         pnlCard1.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)pnlIcon1).BeginInit();
         SuspendLayout();
         // 
         // pnlLeft
         // 
-        pnlLeft.BackColor = Color.FromArgb(45, 27, 105);
+        pnlLeft.BackColor = Color.FromArgb(42, 22, 99);
+        pnlLeft.Controls.Add(picLogo);
         pnlLeft.Controls.Add(pnlLoginFields);
         pnlLeft.Controls.Add(lblAppSub);
         pnlLeft.Controls.Add(lblAppName);
-        pnlLeft.Controls.Add(picLogo);
         pnlLeft.Dock = DockStyle.Left;
         pnlLeft.Location = new Point(0, 0);
         pnlLeft.Margin = new Padding(3, 4, 3, 4);
         pnlLeft.Name = "pnlLeft";
         pnlLeft.Size = new Size(320, 613);
         pnlLeft.TabIndex = 0;
+        // 
+        // picLogo
+        // 
+        picLogo.BackColor = Color.Transparent;
+        picLogo.BackgroundImageLayout = ImageLayout.None;
+        picLogo.Image = Properties.Resources.DriveBaseLogo_removebg_preview;
+        picLogo.Location = new Point(105, 40);
+        picLogo.Margin = new Padding(3, 4, 3, 4);
+        picLogo.Name = "picLogo";
+        picLogo.Size = new Size(98, 95);
+        picLogo.SizeMode = PictureBoxSizeMode.Zoom;
+        picLogo.TabIndex = 0;
+        picLogo.TabStop = false;
         // 
         // pnlLoginFields
         // 
@@ -189,16 +205,6 @@ partial class LoginForm
         lblAppName.Text = "DriveBase";
         lblAppName.TextAlign = ContentAlignment.MiddleCenter;
         // 
-        // picLogo
-        // 
-        picLogo.Location = new Point(129, 40);
-        picLogo.Margin = new Padding(3, 4, 3, 4);
-        picLogo.Name = "picLogo";
-        picLogo.Size = new Size(62, 72);
-        picLogo.SizeMode = PictureBoxSizeMode.Zoom;
-        picLogo.TabIndex = 0;
-        picLogo.TabStop = false;
-        // 
         // pnlRight
         // 
         pnlRight.BackColor = Color.FromArgb(248, 247, 255);
@@ -251,12 +257,17 @@ partial class LoginForm
         // 
         // pnlIcon3
         // 
-        pnlIcon3.BackColor = Color.FromArgb(238, 237, 254);
-        pnlIcon3.Location = new Point(14, 16);
-        pnlIcon3.Margin = new Padding(3, 4, 3, 4);
+        pnlIcon3.BackColor = Color.Transparent;
+        pnlIcon3.ForeColor = Color.FromArgb(109, 40, 217);
+        pnlIcon3.IconChar = FontAwesome.Sharp.IconChar.CreditCard;
+        pnlIcon3.IconColor = Color.FromArgb(109, 40, 217);
+        pnlIcon3.IconFont = FontAwesome.Sharp.IconFont.Auto;
+        pnlIcon3.IconSize = 36;
+        pnlIcon3.Location = new Point(10, 19);
         pnlIcon3.Name = "pnlIcon3";
-        pnlIcon3.Size = new Size(37, 43);
+        pnlIcon3.Size = new Size(36, 36);
         pnlIcon3.TabIndex = 0;
+        pnlIcon3.TabStop = false;
         // 
         // pnlCard2
         // 
@@ -295,12 +306,17 @@ partial class LoginForm
         // 
         // pnlIcon2
         // 
-        pnlIcon2.BackColor = Color.FromArgb(238, 237, 254);
-        pnlIcon2.Location = new Point(14, 16);
-        pnlIcon2.Margin = new Padding(3, 4, 3, 4);
+        pnlIcon2.BackColor = Color.Transparent;
+        pnlIcon2.ForeColor = Color.FromArgb(109, 40, 217);
+        pnlIcon2.IconChar = FontAwesome.Sharp.IconChar.ClipboardList;
+        pnlIcon2.IconColor = Color.FromArgb(109, 40, 217);
+        pnlIcon2.IconFont = FontAwesome.Sharp.IconFont.Auto;
+        pnlIcon2.IconSize = 36;
+        pnlIcon2.Location = new Point(10, 19);
         pnlIcon2.Name = "pnlIcon2";
-        pnlIcon2.Size = new Size(37, 43);
+        pnlIcon2.Size = new Size(36, 36);
         pnlIcon2.TabIndex = 0;
+        pnlIcon2.TabStop = false;
         // 
         // pnlCard1
         // 
@@ -339,12 +355,17 @@ partial class LoginForm
         // 
         // pnlIcon1
         // 
-        pnlIcon1.BackColor = Color.FromArgb(238, 237, 254);
-        pnlIcon1.Location = new Point(14, 16);
-        pnlIcon1.Margin = new Padding(3, 4, 3, 4);
+        pnlIcon1.BackColor = Color.Transparent;
+        pnlIcon1.ForeColor = Color.FromArgb(109, 40, 217);
+        pnlIcon1.IconChar = FontAwesome.Sharp.IconChar.Car;
+        pnlIcon1.IconColor = Color.FromArgb(109, 40, 217);
+        pnlIcon1.IconFont = FontAwesome.Sharp.IconFont.Auto;
+        pnlIcon1.IconSize = 36;
+        pnlIcon1.Location = new Point(10, 19);
         pnlIcon1.Name = "pnlIcon1";
-        pnlIcon1.Size = new Size(37, 43);
+        pnlIcon1.Size = new Size(36, 36);
         pnlIcon1.TabIndex = 0;
+        pnlIcon1.TabStop = false;
         // 
         // lblSubText
         // 
@@ -383,17 +404,20 @@ partial class LoginForm
         Text = "DriveBase — Car Rental System";
         pnlLeft.ResumeLayout(false);
         pnlLeft.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
         pnlLoginFields.ResumeLayout(false);
         pnlLoginFields.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
         pnlRight.ResumeLayout(false);
         pnlRight.PerformLayout();
         pnlCard3.ResumeLayout(false);
         pnlCard3.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)pnlIcon3).EndInit();
         pnlCard2.ResumeLayout(false);
         pnlCard2.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)pnlIcon2).EndInit();
         pnlCard1.ResumeLayout(false);
         pnlCard1.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)pnlIcon1).EndInit();
         ResumeLayout(false);
     }
 }

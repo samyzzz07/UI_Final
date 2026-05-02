@@ -14,10 +14,29 @@ public partial class ReturnsControl : UserControl
     {
         InitializeComponent();
         Load += ReturnsControl_Load;
+        DataRefreshNotifier.DataChanged += HandleDataChanged;
+        Disposed += (_, _) => DataRefreshNotifier.DataChanged -= HandleDataChanged;
     }
+    
 
     private void ReturnsControl_Load(object sender, EventArgs e)
     {
+        LoadReturns();
+    }
+
+    private void HandleDataChanged()
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (InvokeRequired)
+        {
+            BeginInvoke((Action)LoadReturns);
+            return;
+        }
+
         LoadReturns();
     }
 
@@ -47,17 +66,7 @@ public partial class ReturnsControl : UserControl
 
     private void EnsureProcessColumn()
     {
-        if (dgvReturns.Columns["colProcess"] == null)
-        {
-            dgvReturns.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "colProcess",
-                HeaderText = string.Empty,
-                Text = "Process",
-                UseColumnTextForButtonValue = true,
-                Width = 90
-            });
-        }
+        // Action buttons are now outside the grid
     }
 
     private void ApplyDaysOverdueFormatting()
@@ -115,36 +124,98 @@ public partial class ReturnsControl : UserControl
         }
     }
 
-    private void dgvReturns_CellClick(object sender, DataGridViewCellEventArgs e)
+    private void dgvReturns_SelectionChanged(object sender, EventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        UpdateActionButtonsState();
+    }
+
+    private void UpdateActionButtonsState()
+    {
+        var hasSelection = dgvReturns.SelectedRows.Count > 0;
+        if (btnProcess != null)
+        {
+            btnProcess.Enabled = hasSelection;
+        }
+    }
+
+    private void btnProcess_Click(object sender, EventArgs e)
+    {
+        if (dgvReturns.SelectedRows.Count == 0)
         {
             return;
         }
 
-        if (dgvReturns.Columns[e.ColumnIndex].Name != "colProcess")
-        {
-            return;
-        }
+        var row = dgvReturns.SelectedRows[0];
+        ProcessReturn(row);
+    }
 
-        var row = dgvReturns.Rows[e.RowIndex];
-        if (!TryGetInt(row, "RentalID", out var rentalID) ||
-            !TryGetInt(row, "VehicleID", out var vehicleID) ||
-            !TryGetInt(row, "PaymentID", out var paymentID))
+    private void ProcessReturn(DataGridViewRow row)
+    {
+        if (!TryGetInt(row, "RentalID", out var rentalID))
         {
             MessageBox.Show(
-                "Selected row is missing one or more required identifiers.",
+                "Selected row is missing RentalID.",
                 "Process Return",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning);
             return;
         }
 
+        var hasVehicleID = TryGetInt(row, "VehicleID", out var vehicleID);
+        var hasPaymentID = TryGetInt(row, "PaymentID", out var paymentID);
+
+        if (!hasVehicleID || !hasPaymentID)
+        {
+            try
+            {
+                var details = db.GetRentalDetails(rentalID);
+                if (details.Rows.Count == 0)
+                {
+                    MessageBox.Show(
+                        "Could not find rental details.",
+                        "Process Return",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                var detailRow = details.Rows[0];
+                if (!hasVehicleID && !int.TryParse(detailRow["VehicleID"]?.ToString() ?? string.Empty, out vehicleID))
+                {
+                    MessageBox.Show(
+                        "Could not retrieve VehicleID.",
+                        "Process Return",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (!hasPaymentID && !int.TryParse(detailRow["PaymentID"]?.ToString() ?? string.Empty, out paymentID))
+                {
+                    MessageBox.Show(
+                        "Could not retrieve PaymentID.",
+                        "Process Return",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error retrieving rental details: {ex.Message}",
+                    "Process Return",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+        }
+
         var customerName = TryGetCellText(row, "CustomerName", out var customerText) ? customerText : string.Empty;
         var vehicleModel = TryGetCellText(row, "VehicleModel", out var vehicleText) ? vehicleText : string.Empty;
 
         var result = MessageBox.Show(
-            $"Confirm return for {customerName} — {vehicleModel}?",
+            $"Confirm return for {customerName} - {vehicleModel}?",
             "Confirm Return",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Question);
@@ -162,7 +233,6 @@ public partial class ReturnsControl : UserControl
                 "Returns",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
-            LoadReturns();
         }
         catch (Exception ex)
         {
@@ -172,6 +242,11 @@ public partial class ReturnsControl : UserControl
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }
+    }
+
+    private void dgvReturns_CellClick(object sender, DataGridViewCellEventArgs e)
+    {
+        UpdateActionButtonsState();
     }
 
     private static bool TryGetInt(DataGridViewRow row, string columnName, out int value)

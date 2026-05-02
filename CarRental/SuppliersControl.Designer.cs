@@ -12,6 +12,9 @@ partial class SuppliersControl
     private Panel pnlContent;
     private Panel pnlGrid;
     private DataGridView dgvSuppliers;
+    private Panel pnlActions;
+    private Button btnEdit;
+    private Button btnDelete;
 
     protected override void Dispose(bool disposing)
     {
@@ -24,101 +27,158 @@ partial class SuppliersControl
 
     private void InitializeComponent()
     {
-        this.pnlTopBar = new Panel();
-        this.btnAddSupplier = new Button();
-        this.lblTitle = new Label();
-        this.pnlContent = new Panel();
-        this.pnlGrid = new Panel();
-        this.dgvSuppliers = new DataGridView();
-        this.pnlTopBar.SuspendLayout();
-        this.pnlContent.SuspendLayout();
-        this.pnlGrid.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)(this.dgvSuppliers)).BeginInit();
-        this.SuspendLayout();
+        pnlTopBar = new Panel();
+        btnAddSupplier = new Button();
+        lblTitle = new Label();
+        pnlContent = new Panel();
+        pnlGrid = new Panel();
+        dgvSuppliers = new DataGridView();
+        pnlActions = new Panel();
+        btnEdit = new Button();
+        btnDelete = new Button();
+        pnlTopBar.SuspendLayout();
+        pnlContent.SuspendLayout();
+        pnlGrid.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvSuppliers).BeginInit();
+        pnlActions.SuspendLayout();
+        SuspendLayout();
         // 
         // pnlTopBar
         // 
-        this.pnlTopBar.BackColor = Color.White;
-        this.pnlTopBar.Controls.Add(this.btnAddSupplier);
-        this.pnlTopBar.Controls.Add(this.lblTitle);
-        this.pnlTopBar.Dock = DockStyle.Top;
-        this.pnlTopBar.Location = new Point(0, 0);
-        this.pnlTopBar.Name = "pnlTopBar";
-        this.pnlTopBar.Size = new Size(965, 55);
-        this.pnlTopBar.TabIndex = 0;
-        // 
-        // lblTitle
-        // 
-        this.lblTitle.AutoSize = true;
-        this.lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblTitle.ForeColor = AppTheme.TextPrimary;
-        this.lblTitle.Location = new Point(18, 14);
-        this.lblTitle.Name = "lblTitle";
-        this.lblTitle.Size = new Size(105, 28);
-        this.lblTitle.TabIndex = 0;
-        this.lblTitle.Text = "Suppliers";
+        pnlTopBar.BackColor = Color.White;
+        pnlTopBar.Controls.Add(btnAddSupplier);
+        pnlTopBar.Controls.Add(lblTitle);
+        pnlTopBar.Dock = DockStyle.Top;
+        pnlTopBar.Location = new Point(0, 0);
+        pnlTopBar.Margin = new Padding(3, 4, 3, 4);
+        pnlTopBar.Name = "pnlTopBar";
+        pnlTopBar.Size = new Size(1103, 73);
+        pnlTopBar.TabIndex = 0;
         // 
         // btnAddSupplier
         // 
-        this.btnAddSupplier.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        this.btnAddSupplier.BackColor = AppTheme.Accent;
-        this.btnAddSupplier.FlatAppearance.BorderSize = 0;
-        this.btnAddSupplier.FlatStyle = FlatStyle.Flat;
-        this.btnAddSupplier.ForeColor = Color.White;
-        this.btnAddSupplier.Location = new Point(836, 12);
-        this.btnAddSupplier.Name = "btnAddSupplier";
-        this.btnAddSupplier.Size = new Size(120, 32);
-        this.btnAddSupplier.TabIndex = 1;
-        this.btnAddSupplier.Text = "+ Add Supplier";
-        this.btnAddSupplier.UseVisualStyleBackColor = false;
-        this.btnAddSupplier.Click += new System.EventHandler(this.btnAddSupplier_Click);
+        btnAddSupplier.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnAddSupplier.BackColor = Color.FromArgb(216, 90, 48);
+        btnAddSupplier.FlatAppearance.BorderSize = 0;
+        btnAddSupplier.FlatStyle = FlatStyle.Flat;
+        btnAddSupplier.ForeColor = Color.White;
+        btnAddSupplier.Location = new Point(955, 16);
+        btnAddSupplier.Margin = new Padding(3, 4, 3, 4);
+        btnAddSupplier.Name = "btnAddSupplier";
+        btnAddSupplier.Size = new Size(137, 43);
+        btnAddSupplier.TabIndex = 1;
+        btnAddSupplier.Text = "+ Add Supplier";
+        btnAddSupplier.UseVisualStyleBackColor = false;
+        btnAddSupplier.Click += btnAddSupplier_Click;
+        // 
+        // lblTitle
+        // 
+        lblTitle.AutoSize = true;
+        lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.FromArgb(30, 27, 75);
+        lblTitle.Location = new Point(21, 19);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Size = new Size(125, 35);
+        lblTitle.TabIndex = 0;
+        lblTitle.Text = "Suppliers";
         // 
         // pnlContent
         // 
-        this.pnlContent.BackColor = AppTheme.ContentBg;
-        this.pnlContent.Controls.Add(this.pnlGrid);
-        this.pnlContent.Dock = DockStyle.Fill;
-        this.pnlContent.Location = new Point(0, 55);
-        this.pnlContent.Name = "pnlContent";
-        this.pnlContent.Padding = new Padding(14);
-        this.pnlContent.Size = new Size(965, 625);
-        this.pnlContent.TabIndex = 1;
+        pnlContent.BackColor = Color.FromArgb(248, 247, 255);
+        // add action panel first so DockStyle.Fill respects bottom reserved space
+        pnlContent.Controls.Add(pnlActions);
+        pnlContent.Controls.Add(pnlGrid);
+        pnlContent.Dock = DockStyle.Fill;
+        pnlContent.Location = new Point(0, 73);
+        pnlContent.Margin = new Padding(3, 4, 3, 4);
+        pnlContent.Name = "pnlContent";
+        pnlContent.Padding = new Padding(16, 19, 16, 19);
+        pnlContent.Size = new Size(1103, 834);
+        pnlContent.TabIndex = 1;
         // 
         // pnlGrid
         // 
-        this.pnlGrid.BackColor = Color.White;
-        this.pnlGrid.BorderStyle = BorderStyle.FixedSingle;
-        this.pnlGrid.Controls.Add(this.dgvSuppliers);
-        this.pnlGrid.Dock = DockStyle.Fill;
-        this.pnlGrid.Location = new Point(14, 14);
-        this.pnlGrid.Name = "pnlGrid";
-        this.pnlGrid.Size = new Size(937, 597);
-        this.pnlGrid.TabIndex = 0;
+        pnlGrid.BackColor = Color.White;
+        pnlGrid.BorderStyle = BorderStyle.FixedSingle;
+        pnlGrid.Controls.Add(dgvSuppliers);
+        pnlGrid.Dock = DockStyle.Fill;
+        pnlGrid.Location = new Point(16, 19);
+        pnlGrid.Margin = new Padding(3, 4, 3, 4);
+        pnlGrid.Name = "pnlGrid";
+        pnlGrid.Size = new Size(1071, 730);
+        pnlGrid.TabIndex = 0;
         // 
         // dgvSuppliers
         // 
-        this.dgvSuppliers.Dock = DockStyle.Fill;
-        this.dgvSuppliers.Location = new Point(0, 0);
-        this.dgvSuppliers.Name = "dgvSuppliers";
-        this.dgvSuppliers.Size = new Size(935, 595);
-        this.dgvSuppliers.TabIndex = 0;
-        this.dgvSuppliers.CellClick += new DataGridViewCellEventHandler(this.dgvSuppliers_CellClick);
+        dgvSuppliers.ColumnHeadersHeight = 29;
+        dgvSuppliers.Dock = DockStyle.Fill;
+        dgvSuppliers.Location = new Point(0, 0);
+        dgvSuppliers.Margin = new Padding(3, 4, 3, 4);
+        dgvSuppliers.Name = "dgvSuppliers";
+        dgvSuppliers.RowHeadersWidth = 51;
+        dgvSuppliers.Size = new Size(1069, 728);
+        dgvSuppliers.TabIndex = 0;
+        dgvSuppliers.CellClick += dgvSuppliers_CellClick;
+        dgvSuppliers.SelectionChanged += dgvSuppliers_SelectionChanged;
+        // 
+        // pnlActions
+        // 
+        pnlActions.BackColor = Color.White;
+        pnlActions.Controls.Add(btnEdit);
+        pnlActions.Controls.Add(btnDelete);
+        pnlActions.Dock = DockStyle.Bottom;
+        pnlActions.Location = new Point(16, 749);
+        pnlActions.Margin = new Padding(3, 4, 3, 4);
+        pnlActions.Name = "pnlActions";
+        pnlActions.Padding = new Padding(9, 11, 9, 11);
+        pnlActions.Size = new Size(1071, 66);
+        pnlActions.TabIndex = 1;
+        // 
+        // btnEdit
+        // 
+        btnEdit.BackColor = Color.FromArgb(216, 90, 48);
+        btnEdit.Enabled = false;
+        btnEdit.ForeColor = Color.White;
+        btnEdit.Location = new Point(9, 11);
+        btnEdit.Margin = new Padding(3, 4, 3, 4);
+        btnEdit.Name = "btnEdit";
+        btnEdit.Size = new Size(114, 48);
+        btnEdit.TabIndex = 0;
+        btnEdit.Text = "✏ Edit";
+        btnEdit.UseVisualStyleBackColor = false;
+        btnEdit.Click += btnEdit_Click;
+        // 
+        // btnDelete
+        // 
+        btnDelete.BackColor = Color.FromArgb(216, 90, 48);
+        btnDelete.Enabled = false;
+        btnDelete.ForeColor = Color.White;
+        btnDelete.Location = new Point(133, 11);
+        btnDelete.Margin = new Padding(3, 4, 3, 4);
+        btnDelete.Name = "btnDelete";
+        btnDelete.Size = new Size(114, 48);
+        btnDelete.TabIndex = 1;
+        btnDelete.Text = "🗑 Delete";
+        btnDelete.UseVisualStyleBackColor = false;
+        btnDelete.Click += btnDelete_Click;
         // 
         // SuppliersControl
         // 
-        this.AutoScaleDimensions = new SizeF(7F, 15F);
-        this.AutoScaleMode = AutoScaleMode.Font;
-        this.BackColor = AppTheme.ContentBg;
-        this.Controls.Add(this.pnlContent);
-        this.Controls.Add(this.pnlTopBar);
-        this.Name = "SuppliersControl";
-        this.Size = new Size(965, 680);
-        this.pnlTopBar.ResumeLayout(false);
-        this.pnlTopBar.PerformLayout();
-        this.pnlContent.ResumeLayout(false);
-        this.pnlGrid.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this.dgvSuppliers)).EndInit();
-        this.ResumeLayout(false);
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(248, 247, 255);
+        Controls.Add(pnlContent);
+        Controls.Add(pnlTopBar);
+        Margin = new Padding(3, 4, 3, 4);
+        Name = "SuppliersControl";
+        Size = new Size(1103, 907);
+        pnlTopBar.ResumeLayout(false);
+        pnlTopBar.PerformLayout();
+        pnlContent.ResumeLayout(false);
+        pnlGrid.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)dgvSuppliers).EndInit();
+        pnlActions.ResumeLayout(false);
+        ResumeLayout(false);
 
         AppTheme.StyleDataGridView(this.dgvSuppliers);
     }

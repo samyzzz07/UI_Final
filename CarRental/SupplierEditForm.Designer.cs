@@ -39,8 +39,8 @@ partial class SupplierEditForm
         txtSupplierID = new TextBox();
         lblSupplierName = new Label();
         txtSupplierName = new TextBox();
-        lblInStock = new Label();
         nudInStock = new NumericUpDown();
+        lblInStock = new Label();
         pnlButtons = new FlowLayoutPanel();
         btnCancel = new Button();
         btnSave = new Button();
@@ -92,8 +92,8 @@ partial class SupplierEditForm
         tblForm.Controls.Add(txtSupplierID, 1, 0);
         tblForm.Controls.Add(lblSupplierName, 0, 1);
         tblForm.Controls.Add(txtSupplierName, 1, 1);
-        tblForm.Controls.Add(lblInStock, 0, 2);
         tblForm.Controls.Add(nudInStock, 1, 2);
+        tblForm.Controls.Add(lblInStock, 0, 2);
         tblForm.Dock = DockStyle.Fill;
         tblForm.Location = new Point(18, 21);
         tblForm.Margin = new Padding(3, 4, 3, 4);
@@ -151,29 +151,29 @@ partial class SupplierEditForm
         txtSupplierName.Size = new Size(270, 30);
         txtSupplierName.TabIndex = 3;
         // 
-        // lblInStock
-        // 
-        lblInStock.Dock = DockStyle.Fill;
-        lblInStock.Font = new Font("Segoe UI", 9F);
-        lblInStock.Location = new Point(3, 118);
-        lblInStock.Name = "lblInStock";
-        lblInStock.Padding = new Padding(0, 0, 9, 0);
-        lblInStock.Size = new Size(162, 136);
-        lblInStock.TabIndex = 4;
-        lblInStock.Text = "Vehicle In Stock";
-        lblInStock.TextAlign = ContentAlignment.MiddleRight;
-        // 
         // nudInStock
         // 
+        nudInStock.Anchor = AnchorStyles.None;
         nudInStock.BorderStyle = BorderStyle.FixedSingle;
-        nudInStock.Dock = DockStyle.Fill;
         nudInStock.Font = new Font("Segoe UI", 10F);
-        nudInStock.Location = new Point(171, 130);
+        nudInStock.Location = new Point(171, 171);
         nudInStock.Margin = new Padding(3, 12, 3, 12);
         nudInStock.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
         nudInStock.Name = "nudInStock";
         nudInStock.Size = new Size(270, 30);
         nudInStock.TabIndex = 5;
+        // 
+        // lblInStock
+        // 
+        lblInStock.Anchor = AnchorStyles.None;
+        lblInStock.Font = new Font("Segoe UI", 9F);
+        lblInStock.Location = new Point(3, 165);
+        lblInStock.Name = "lblInStock";
+        lblInStock.Padding = new Padding(0, 0, 9, 0);
+        lblInStock.Size = new Size(162, 42);
+        lblInStock.TabIndex = 4;
+        lblInStock.Text = "Vehicle In Stock";
+        lblInStock.TextAlign = ContentAlignment.MiddleRight;
         // 
         // pnlButtons
         // 
@@ -202,16 +202,15 @@ partial class SupplierEditForm
         // 
         // btnSave
         // 
-        btnSave.FlatAppearance.BorderSize = 0;
         btnSave.FlatStyle = FlatStyle.Flat;
-        btnSave.ForeColor = Color.White;
+        btnSave.ForeColor = SystemColors.ControlText;
         btnSave.Location = new Point(217, 0);
         btnSave.Margin = new Padding(0, 0, 9, 0);
         btnSave.Name = "btnSave";
         btnSave.Size = new Size(129, 35);
         btnSave.TabIndex = 0;
         btnSave.Text = "Save Supplier";
-        btnSave.UseVisualStyleBackColor = false;
+        btnSave.UseVisualStyleBackColor = true;
         btnSave.Click += btnSave_Click;
         // 
         // SupplierEditForm

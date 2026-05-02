@@ -13,7 +13,6 @@ public partial class CustomerEditForm : Form
     public CustomerEditForm(int ssn)
     {
         InitializeComponent();
-        LogoutButtonHelper.AddLogoutButton(this);
         this.ssn = ssn;
         Text = ssn == 0 ? "Add Customer" : "Edit Customer";
         lblTitle.Text = Text;

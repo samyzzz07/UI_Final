@@ -89,6 +89,7 @@ public class RentalsDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {

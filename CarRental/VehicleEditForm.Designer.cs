@@ -13,7 +13,7 @@ partial class VehicleEditForm
     private Label lblVehicleID;
     private TextBox txtVehicleID;
     private Label lblFamily;
-    private TextBox txtFamily;
+    private ComboBox cmbFamily;
     private Label lblType;
     private ComboBox cmbType;
     private Label lblYear;
@@ -30,6 +30,8 @@ partial class VehicleEditForm
     private NumericUpDown nudRate;
     private Label lblMileage;
     private NumericUpDown nudMileage;
+    private Label lblSupplier;
+    private ComboBox cmbSupplier;
     private FlowLayoutPanel pnlButtons;
     private Button btnCancel;
     private Button btnSave;
@@ -52,7 +54,7 @@ partial class VehicleEditForm
         lblVehicleID = new Label();
         txtVehicleID = new TextBox();
         lblFamily = new Label();
-        txtFamily = new TextBox();
+        cmbFamily = new ComboBox();
         lblType = new Label();
         cmbType = new ComboBox();
         lblYear = new Label();
@@ -69,6 +71,8 @@ partial class VehicleEditForm
         nudRate = new NumericUpDown();
         lblMileage = new Label();
         nudMileage = new NumericUpDown();
+        lblSupplier = new Label();
+        cmbSupplier = new ComboBox();
         pnlButtons = new FlowLayoutPanel();
         btnCancel = new Button();
         btnSave = new Button();
@@ -124,7 +128,7 @@ partial class VehicleEditForm
         tblForm.Controls.Add(lblVehicleID, 0, 0);
         tblForm.Controls.Add(txtVehicleID, 1, 0);
         tblForm.Controls.Add(lblFamily, 0, 1);
-        tblForm.Controls.Add(txtFamily, 1, 1);
+        tblForm.Controls.Add(cmbFamily, 1, 1);
         tblForm.Controls.Add(lblType, 0, 2);
         tblForm.Controls.Add(cmbType, 1, 2);
         tblForm.Controls.Add(lblYear, 0, 3);
@@ -141,11 +145,13 @@ partial class VehicleEditForm
         tblForm.Controls.Add(nudRate, 1, 8);
         tblForm.Controls.Add(lblMileage, 0, 9);
         tblForm.Controls.Add(nudMileage, 1, 9);
+        tblForm.Controls.Add(lblSupplier, 0, 10);
+        tblForm.Controls.Add(cmbSupplier, 1, 10);
         tblForm.Dock = DockStyle.Fill;
         tblForm.Location = new Point(18, 21);
         tblForm.Margin = new Padding(3, 4, 3, 4);
         tblForm.Name = "tblForm";
-        tblForm.RowCount = 10;
+        tblForm.RowCount = 11;
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
@@ -156,7 +162,8 @@ partial class VehicleEditForm
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
-        tblForm.Size = new Size(513, 541);
+        tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
+        tblForm.Size = new Size(513, 581);
         tblForm.TabIndex = 0;
         // 
         // lblVehicleID
@@ -196,16 +203,18 @@ partial class VehicleEditForm
         lblFamily.Text = "Family (Model)";
         lblFamily.TextAlign = ContentAlignment.MiddleRight;
         // 
-        // txtFamily
+        // cmbFamily
         // 
-        txtFamily.BorderStyle = BorderStyle.FixedSingle;
-        txtFamily.Dock = DockStyle.Fill;
-        txtFamily.Font = new Font("Segoe UI", 10F);
-        txtFamily.Location = new Point(203, 59);
-        txtFamily.Margin = new Padding(3, 8, 3, 8);
-        txtFamily.Name = "txtFamily";
-        txtFamily.Size = new Size(307, 30);
-        txtFamily.TabIndex = 3;
+        cmbFamily.Dock = DockStyle.Fill;
+        cmbFamily.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbFamily.FlatStyle = FlatStyle.Flat;
+        cmbFamily.Font = new Font("Segoe UI", 10F);
+        cmbFamily.FormattingEnabled = true;
+        cmbFamily.Location = new Point(203, 59);
+        cmbFamily.Margin = new Padding(3, 8, 3, 8);
+        cmbFamily.Name = "cmbFamily";
+        cmbFamily.Size = new Size(307, 31);
+        cmbFamily.TabIndex = 3;
         // 
         // lblType
         // 
@@ -387,13 +396,12 @@ partial class VehicleEditForm
         // 
         // lblMileage
         // 
-        lblMileage.Dock = DockStyle.Fill;
         lblMileage.Font = new Font("Segoe UI", 9F);
         lblMileage.ForeColor = Color.FromArgb(124, 58, 237);
         lblMileage.Location = new Point(3, 459);
         lblMileage.Name = "lblMileage";
         lblMileage.Padding = new Padding(0, 0, 9, 0);
-        lblMileage.Size = new Size(194, 82);
+        lblMileage.Size = new Size(194, 45);
         lblMileage.TabIndex = 18;
         lblMileage.Text = "Mileage (km)";
         lblMileage.TextAlign = ContentAlignment.MiddleRight;
@@ -409,6 +417,32 @@ partial class VehicleEditForm
         nudMileage.Name = "nudMileage";
         nudMileage.Size = new Size(307, 30);
         nudMileage.TabIndex = 19;
+        // 
+        // lblSupplier
+        // 
+        lblSupplier.Dock = DockStyle.Fill;
+        lblSupplier.Font = new Font("Segoe UI", 9F);
+        lblSupplier.ForeColor = Color.FromArgb(124, 58, 237);
+        lblSupplier.Location = new Point(3, 510);
+        lblSupplier.Name = "lblSupplier";
+        lblSupplier.Padding = new Padding(0, 0, 9, 0);
+        lblSupplier.Size = new Size(194, 51);
+        lblSupplier.TabIndex = 20;
+        lblSupplier.Text = "Supplier";
+        lblSupplier.TextAlign = ContentAlignment.MiddleRight;
+        // 
+        // cmbSupplier
+        // 
+        cmbSupplier.Dock = DockStyle.Fill;
+        cmbSupplier.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbSupplier.FlatStyle = FlatStyle.Flat;
+        cmbSupplier.Font = new Font("Segoe UI", 10F);
+        cmbSupplier.FormattingEnabled = true;
+        cmbSupplier.Location = new Point(203, 518);
+        cmbSupplier.Margin = new Padding(3, 8, 3, 8);
+        cmbSupplier.Name = "cmbSupplier";
+        cmbSupplier.Size = new Size(307, 31);
+        cmbSupplier.TabIndex = 21;
         // 
         // pnlButtons
         // 
@@ -457,7 +491,7 @@ partial class VehicleEditForm
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.FromArgb(248, 247, 255);
         CancelButton = btnCancel;
-        ClientSize = new Size(549, 693);
+        ClientSize = new Size(549, 733);
         Controls.Add(pnlForm);
         Controls.Add(pnlTitle);
         FormBorderStyle = FormBorderStyle.FixedDialog;

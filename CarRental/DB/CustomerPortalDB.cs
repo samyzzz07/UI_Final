@@ -132,6 +132,7 @@ public class CustomerPortalDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {

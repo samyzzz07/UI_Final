@@ -58,22 +58,18 @@ partial class DashboardControl
         lblPageTitle = new Label();
         pnlKPI = new Panel();
         pnlCard4 = new Panel();
-        lblRevenueDelta = new Label();
         lblRevenue = new Label();
         lblRevenueTitle = new Label();
         pnlCard4Accent = new Panel();
         pnlCard3 = new Panel();
-        lblRentalsDelta = new Label();
         lblActiveRentals = new Label();
         lblRentalsTitle = new Label();
         pnlCard3Accent = new Panel();
         pnlCard2 = new Panel();
-        lblAvailableDelta = new Label();
         lblAvailable = new Label();
         lblAvailableTitle = new Label();
         pnlCard2Accent = new Panel();
         pnlCard1 = new Panel();
-        lblFleetDelta = new Label();
         lblFleet = new Label();
         lblFleetTitle = new Label();
         pnlCard1Accent = new Panel();
@@ -156,7 +152,6 @@ partial class DashboardControl
         // 
         pnlCard4.BackColor = Color.White;
         pnlCard4.BorderStyle = BorderStyle.FixedSingle;
-        pnlCard4.Controls.Add(lblRevenueDelta);
         pnlCard4.Controls.Add(lblRevenue);
         pnlCard4.Controls.Add(lblRevenueTitle);
         pnlCard4.Controls.Add(pnlCard4Accent);
@@ -165,17 +160,6 @@ partial class DashboardControl
         pnlCard4.Name = "pnlCard4";
         pnlCard4.Size = new Size(177, 103);
         pnlCard4.TabIndex = 3;
-        // 
-        // lblRevenueDelta
-        // 
-        lblRevenueDelta.AutoSize = true;
-        lblRevenueDelta.Font = new Font("Segoe UI", 8F);
-        lblRevenueDelta.ForeColor = Color.FromArgb(107, 114, 128);
-        lblRevenueDelta.Location = new Point(14, 75);
-        lblRevenueDelta.Name = "lblRevenueDelta";
-        lblRevenueDelta.Size = new Size(17, 19);
-        lblRevenueDelta.TabIndex = 3;
-        lblRevenueDelta.Text = "0";
         // 
         // lblRevenue
         // 
@@ -212,7 +196,6 @@ partial class DashboardControl
         // 
         pnlCard3.BackColor = Color.White;
         pnlCard3.BorderStyle = BorderStyle.FixedSingle;
-        pnlCard3.Controls.Add(lblRentalsDelta);
         pnlCard3.Controls.Add(lblActiveRentals);
         pnlCard3.Controls.Add(lblRentalsTitle);
         pnlCard3.Controls.Add(pnlCard3Accent);
@@ -221,17 +204,6 @@ partial class DashboardControl
         pnlCard3.Name = "pnlCard3";
         pnlCard3.Size = new Size(177, 103);
         pnlCard3.TabIndex = 2;
-        // 
-        // lblRentalsDelta
-        // 
-        lblRentalsDelta.AutoSize = true;
-        lblRentalsDelta.Font = new Font("Segoe UI", 8F);
-        lblRentalsDelta.ForeColor = Color.FromArgb(107, 114, 128);
-        lblRentalsDelta.Location = new Point(14, 75);
-        lblRentalsDelta.Name = "lblRentalsDelta";
-        lblRentalsDelta.Size = new Size(17, 19);
-        lblRentalsDelta.TabIndex = 3;
-        lblRentalsDelta.Text = "0";
         // 
         // lblActiveRentals
         // 
@@ -268,7 +240,6 @@ partial class DashboardControl
         // 
         pnlCard2.BackColor = Color.White;
         pnlCard2.BorderStyle = BorderStyle.FixedSingle;
-        pnlCard2.Controls.Add(lblAvailableDelta);
         pnlCard2.Controls.Add(lblAvailable);
         pnlCard2.Controls.Add(lblAvailableTitle);
         pnlCard2.Controls.Add(pnlCard2Accent);
@@ -277,17 +248,6 @@ partial class DashboardControl
         pnlCard2.Name = "pnlCard2";
         pnlCard2.Size = new Size(177, 103);
         pnlCard2.TabIndex = 1;
-        // 
-        // lblAvailableDelta
-        // 
-        lblAvailableDelta.AutoSize = true;
-        lblAvailableDelta.Font = new Font("Segoe UI", 8F);
-        lblAvailableDelta.ForeColor = Color.FromArgb(107, 114, 128);
-        lblAvailableDelta.Location = new Point(14, 75);
-        lblAvailableDelta.Name = "lblAvailableDelta";
-        lblAvailableDelta.Size = new Size(17, 19);
-        lblAvailableDelta.TabIndex = 3;
-        lblAvailableDelta.Text = "0";
         // 
         // lblAvailable
         // 
@@ -324,7 +284,6 @@ partial class DashboardControl
         // 
         pnlCard1.BackColor = Color.White;
         pnlCard1.BorderStyle = BorderStyle.FixedSingle;
-        pnlCard1.Controls.Add(lblFleetDelta);
         pnlCard1.Controls.Add(lblFleet);
         pnlCard1.Controls.Add(lblFleetTitle);
         pnlCard1.Controls.Add(pnlCard1Accent);
@@ -333,17 +292,6 @@ partial class DashboardControl
         pnlCard1.Name = "pnlCard1";
         pnlCard1.Size = new Size(177, 103);
         pnlCard1.TabIndex = 0;
-        // 
-        // lblFleetDelta
-        // 
-        lblFleetDelta.AutoSize = true;
-        lblFleetDelta.Font = new Font("Segoe UI", 8F);
-        lblFleetDelta.ForeColor = Color.FromArgb(107, 114, 128);
-        lblFleetDelta.Location = new Point(14, 75);
-        lblFleetDelta.Name = "lblFleetDelta";
-        lblFleetDelta.Size = new Size(17, 19);
-        lblFleetDelta.TabIndex = 3;
-        lblFleetDelta.Text = "0";
         // 
         // lblFleet
         // 
@@ -530,5 +478,8 @@ partial class DashboardControl
         pnlLeft.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)dgvRecent).EndInit();
         ResumeLayout(false);
+
+        AppTheme.StyleDataGridView(dgvRecent);
+        AppTheme.StyleDataGridView(dgvFleetStatus);
     }
 }

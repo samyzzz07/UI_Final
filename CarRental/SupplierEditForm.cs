@@ -13,7 +13,6 @@ public partial class SupplierEditForm : Form
     public SupplierEditForm(int supplierID)
     {
         InitializeComponent();
-        LogoutButtonHelper.AddLogoutButton(this);
         this.supplierID = supplierID;
         Text = supplierID == 0 ? "Add Supplier" : "Edit Supplier";
         lblTitle.Text = Text;

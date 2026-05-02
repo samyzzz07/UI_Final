@@ -13,6 +13,14 @@ public partial class DashboardControl : UserControl
     public DashboardControl()
     {
         InitializeComponent();
+        Load += DashboardControl_Load;
+        DataRefreshNotifier.DataChanged += HandleDataChanged;
+        Disposed += (_, _) => DataRefreshNotifier.DataChanged -= HandleDataChanged;
+    }
+
+    private void DashboardControl_Load(object? sender, EventArgs e)
+    {
+        LoadDashboard();
     }
 
     public void LoadDashboard()
@@ -32,6 +40,22 @@ public partial class DashboardControl : UserControl
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }
+    }
+
+    private void HandleDataChanged()
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (InvokeRequired)
+        {
+            BeginInvoke((Action)LoadDashboard);
+            return;
+        }
+
+        LoadDashboard();
     }
 
     private void LoadKPIs()
@@ -54,8 +78,6 @@ public partial class DashboardControl : UserControl
         dgvRecent.Columns["RentalID"].HeaderText = "ID";
         dgvRecent.Columns["CustomerName"].HeaderText = "Customer";
         dgvRecent.Columns["VehicleModel"].HeaderText = "Vehicle";
-        dgvRecent.Columns["StartDate"].HeaderText = "Start";
-        dgvRecent.Columns["EndDate"].HeaderText = "Return";
         dgvRecent.Columns["Status_"].HeaderText = "Status";
 
         foreach (DataGridViewRow row in dgvRecent.Rows)
