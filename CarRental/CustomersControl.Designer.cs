@@ -15,6 +15,9 @@ partial class CustomersControl
     private Panel pnlContent;
     private Panel pnlGrid;
     private DataGridView dgvCustomers;
+    private Button btnEdit;
+    private Button btnDelete;
+    private Panel pnlActions;
 
     protected override void Dispose(bool disposing)
     {
@@ -36,11 +39,14 @@ partial class CustomersControl
         pnlContent = new Panel();
         pnlGrid = new Panel();
         dgvCustomers = new DataGridView();
-        panel1 = new Panel();
+        pnlActions = new Panel();
+        btnEdit = new Button();
+        btnDelete = new Button();
         pnlTopBar.SuspendLayout();
         pnlSearch.SuspendLayout();
         pnlContent.SuspendLayout();
         pnlGrid.SuspendLayout();
+        pnlActions.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvCustomers).BeginInit();
         SuspendLayout();
         // 
@@ -136,7 +142,6 @@ partial class CustomersControl
         // pnlGrid
         // 
         pnlGrid.BackColor = Color.White;
-        pnlGrid.Controls.Add(panel1);
         pnlGrid.Controls.Add(dgvCustomers);
         pnlGrid.Dock = DockStyle.Fill;
         pnlGrid.Location = new Point(16, 5);
@@ -153,17 +158,55 @@ partial class CustomersControl
         dgvCustomers.Margin = new Padding(3, 4, 3, 4);
         dgvCustomers.Name = "dgvCustomers";
         dgvCustomers.RowHeadersWidth = 51;
-        dgvCustomers.Size = new Size(1071, 746);
+        dgvCustomers.Size = new Size(1071, 687);
         dgvCustomers.TabIndex = 0;
-        dgvCustomers.CellClick += dgvCustomers_CellClick;
+        dgvCustomers.SelectionChanged += dgvCustomers_SelectionChanged;
         // 
-        // panel1
+        // pnlActions
         // 
-        panel1.Dock = DockStyle.Bottom;
-        panel1.Location = new Point(0, 687);
-        panel1.Name = "panel1";
-        panel1.Size = new Size(1071, 59);
-        panel1.TabIndex = 1;
+        pnlActions.BackColor = Color.White;
+        pnlActions.Controls.Add(btnDelete);
+        pnlActions.Controls.Add(btnEdit);
+        pnlActions.Dock = DockStyle.Bottom;
+        pnlActions.Location = new Point(0, 687);
+        pnlActions.Name = "pnlActions";
+        pnlActions.Padding = new Padding(8);
+        pnlActions.Size = new Size(1071, 59);
+        pnlActions.TabIndex = 1;
+        // 
+        // btnEdit
+        // 
+        btnEdit.BackColor = Color.FromArgb(216, 90, 48);
+        btnEdit.Enabled = false;
+        btnEdit.FlatAppearance.BorderSize = 0;
+        btnEdit.FlatAppearance.MouseOverBackColor = Color.FromArgb(153, 60, 29);
+        btnEdit.FlatStyle = FlatStyle.Flat;
+        btnEdit.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        btnEdit.ForeColor = Color.White;
+        btnEdit.Location = new Point(8, 8);
+        btnEdit.Name = "btnEdit";
+        btnEdit.Size = new Size(100, 43);
+        btnEdit.TabIndex = 0;
+        btnEdit.Text = "✏ Edit";
+        btnEdit.UseVisualStyleBackColor = false;
+        btnEdit.Click += btnEdit_Click;
+        // 
+        // btnDelete
+        // 
+        btnDelete.BackColor = Color.FromArgb(216, 90, 48);
+        btnDelete.Enabled = false;
+        btnDelete.FlatAppearance.BorderSize = 0;
+        btnDelete.FlatAppearance.MouseOverBackColor = Color.FromArgb(153, 60, 29);
+        btnDelete.FlatStyle = FlatStyle.Flat;
+        btnDelete.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        btnDelete.ForeColor = Color.White;
+        btnDelete.Location = new Point(116, 8);
+        btnDelete.Name = "btnDelete";
+        btnDelete.Size = new Size(100, 43);
+        btnDelete.TabIndex = 1;
+        btnDelete.Text = "🗑 Delete";
+        btnDelete.UseVisualStyleBackColor = false;
+        btnDelete.Click += btnDelete_Click;
         // 
         // CustomersControl
         // 
@@ -182,9 +225,11 @@ partial class CustomersControl
         pnlSearch.PerformLayout();
         pnlContent.ResumeLayout(false);
         pnlGrid.ResumeLayout(false);
+        pnlActions.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)dgvCustomers).EndInit();
         ResumeLayout(false);
-    }
 
-    private Panel panel1;
+        pnlContent.Controls.Add(pnlActions);
+        AppTheme.StyleDataGridView(dgvCustomers);
+    }
 }

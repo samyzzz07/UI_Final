@@ -40,331 +40,349 @@ partial class ReportsControl
 
     private void InitializeComponent()
     {
-        this.pnlTopBar = new Panel();
-        this.btnExport = new Button();
-        this.cmbYear = new ComboBox();
-        this.cmbMonth = new ComboBox();
-        this.lblTitle = new Label();
-        this.pnlTabs = new Panel();
-        this.btnTabDaily = new Button();
-        this.btnTabOverdue = new Button();
-        this.btnTabFleet = new Button();
-        this.btnTabRevenue = new Button();
-        this.pnlStats = new Panel();
-        this.pnlStat3 = new Panel();
-        this.lblStat3Label = new Label();
-        this.lblStat3Val = new Label();
-        this.pnlStat2 = new Panel();
-        this.lblStat2Label = new Label();
-        this.lblStat2Val = new Label();
-        this.pnlStat1 = new Panel();
-        this.lblStat1Label = new Label();
-        this.lblStat1Val = new Label();
-        this.pnlGrid = new Panel();
-        this.dgvReport = new DataGridView();
-        this.pnlTopBar.SuspendLayout();
-        this.pnlTabs.SuspendLayout();
-        this.pnlStats.SuspendLayout();
-        this.pnlStat3.SuspendLayout();
-        this.pnlStat2.SuspendLayout();
-        this.pnlStat1.SuspendLayout();
-        this.pnlGrid.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).BeginInit();
-        this.SuspendLayout();
+        pnlTopBar = new Panel();
+        btnExport = new Button();
+        cmbYear = new ComboBox();
+        cmbMonth = new ComboBox();
+        lblTitle = new Label();
+        pnlTabs = new Panel();
+        btnTabDaily = new Button();
+        btnTabOverdue = new Button();
+        btnTabFleet = new Button();
+        btnTabRevenue = new Button();
+        pnlStats = new Panel();
+        pnlStat3 = new Panel();
+        lblStat3Label = new Label();
+        lblStat3Val = new Label();
+        pnlStat2 = new Panel();
+        lblStat2Label = new Label();
+        lblStat2Val = new Label();
+        pnlStat1 = new Panel();
+        lblStat1Label = new Label();
+        lblStat1Val = new Label();
+        pnlGrid = new Panel();
+        dgvReport = new DataGridView();
+        pnlTopBar.SuspendLayout();
+        pnlTabs.SuspendLayout();
+        pnlStats.SuspendLayout();
+        pnlStat3.SuspendLayout();
+        pnlStat2.SuspendLayout();
+        pnlStat1.SuspendLayout();
+        pnlGrid.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvReport).BeginInit();
+        SuspendLayout();
         // 
         // pnlTopBar
         // 
-        this.pnlTopBar.BackColor = Color.White;
-        this.pnlTopBar.Controls.Add(this.btnExport);
-        this.pnlTopBar.Controls.Add(this.cmbYear);
-        this.pnlTopBar.Controls.Add(this.cmbMonth);
-        this.pnlTopBar.Controls.Add(this.lblTitle);
-        this.pnlTopBar.Dock = DockStyle.Top;
-        this.pnlTopBar.Location = new Point(0, 0);
-        this.pnlTopBar.Name = "pnlTopBar";
-        this.pnlTopBar.Size = new Size(965, 55);
-        this.pnlTopBar.TabIndex = 0;
-        // 
-        // lblTitle
-        // 
-        this.lblTitle.AutoSize = true;
-        this.lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblTitle.ForeColor = AppTheme.TextPrimary;
-        this.lblTitle.Location = new Point(18, 14);
-        this.lblTitle.Name = "lblTitle";
-        this.lblTitle.Size = new Size(83, 28);
-        this.lblTitle.TabIndex = 0;
-        this.lblTitle.Text = "Reports";
-        // 
-        // cmbMonth
-        // 
-        this.cmbMonth.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        this.cmbMonth.DropDownStyle = ComboBoxStyle.DropDownList;
-        this.cmbMonth.FormattingEnabled = true;
-        this.cmbMonth.Items.AddRange(new object[] { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" });
-        this.cmbMonth.BackColor = AppTheme.CardBg;
-        this.cmbMonth.ForeColor = AppTheme.TextPrimary;
-        this.cmbMonth.Location = new Point(691, 16);
-        this.cmbMonth.Name = "cmbMonth";
-        this.cmbMonth.Size = new Size(110, 23);
-        this.cmbMonth.TabIndex = 1;
-        this.cmbMonth.SelectedIndexChanged += new System.EventHandler(this.cmbMonth_SelectedIndexChanged);
-        // 
-        // cmbYear
-        // 
-        this.cmbYear.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        this.cmbYear.DropDownStyle = ComboBoxStyle.DropDownList;
-        this.cmbYear.FormattingEnabled = true;
-        this.cmbYear.Items.AddRange(new object[] { "2024", "2025", "2026" });
-        this.cmbYear.BackColor = AppTheme.CardBg;
-        this.cmbYear.ForeColor = AppTheme.TextPrimary;
-        this.cmbYear.Location = new Point(807, 16);
-        this.cmbYear.Name = "cmbYear";
-        this.cmbYear.Size = new Size(80, 23);
-        this.cmbYear.TabIndex = 2;
-        this.cmbYear.SelectedIndexChanged += new System.EventHandler(this.cmbYear_SelectedIndexChanged);
+        pnlTopBar.BackColor = Color.White;
+        pnlTopBar.Controls.Add(btnExport);
+        pnlTopBar.Controls.Add(cmbYear);
+        pnlTopBar.Controls.Add(cmbMonth);
+        pnlTopBar.Controls.Add(lblTitle);
+        pnlTopBar.Dock = DockStyle.Top;
+        pnlTopBar.Location = new Point(0, 0);
+        pnlTopBar.Margin = new Padding(3, 4, 3, 4);
+        pnlTopBar.Name = "pnlTopBar";
+        pnlTopBar.Size = new Size(1103, 73);
+        pnlTopBar.TabIndex = 0;
         // 
         // btnExport
         // 
-        this.btnExport.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        this.btnExport.BackColor = AppTheme.Accent;
-        this.btnExport.FlatAppearance.BorderSize = 0;
-        this.btnExport.FlatStyle = FlatStyle.Flat;
-        this.btnExport.ForeColor = Color.White;
-        this.btnExport.Location = new Point(893, 12);
-        this.btnExport.Name = "btnExport";
-        this.btnExport.Size = new Size(60, 30);
-        this.btnExport.TabIndex = 3;
-        this.btnExport.Text = "Export CSV";
-        this.btnExport.UseVisualStyleBackColor = false;
-        this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
+        btnExport.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        btnExport.BackColor = Color.FromArgb(216, 90, 48);
+        btnExport.FlatAppearance.BorderSize = 0;
+        btnExport.FlatStyle = FlatStyle.Flat;
+        btnExport.ForeColor = Color.White;
+        btnExport.Location = new Point(1021, 16);
+        btnExport.Margin = new Padding(3, 4, 3, 4);
+        btnExport.Name = "btnExport";
+        btnExport.Size = new Size(69, 40);
+        btnExport.TabIndex = 3;
+        btnExport.Text = "Export ";
+        btnExport.UseVisualStyleBackColor = false;
+        btnExport.Click += btnExport_Click;
+        // 
+        // cmbYear
+        // 
+        cmbYear.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        cmbYear.BackColor = Color.White;
+        cmbYear.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbYear.ForeColor = Color.FromArgb(30, 27, 75);
+        cmbYear.FormattingEnabled = true;
+        cmbYear.Items.AddRange(new object[] { "2024", "2025", "2026" });
+        cmbYear.Location = new Point(922, 21);
+        cmbYear.Margin = new Padding(3, 4, 3, 4);
+        cmbYear.Name = "cmbYear";
+        cmbYear.Size = new Size(91, 28);
+        cmbYear.TabIndex = 2;
+        cmbYear.SelectedIndexChanged += cmbYear_SelectedIndexChanged;
+        // 
+        // cmbMonth
+        // 
+        cmbMonth.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        cmbMonth.BackColor = Color.White;
+        cmbMonth.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbMonth.ForeColor = Color.FromArgb(30, 27, 75);
+        cmbMonth.FormattingEnabled = true;
+        cmbMonth.Items.AddRange(new object[] { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" });
+        cmbMonth.Location = new Point(790, 21);
+        cmbMonth.Margin = new Padding(3, 4, 3, 4);
+        cmbMonth.Name = "cmbMonth";
+        cmbMonth.Size = new Size(125, 28);
+        cmbMonth.TabIndex = 1;
+        cmbMonth.SelectedIndexChanged += cmbMonth_SelectedIndexChanged;
+        // 
+        // lblTitle
+        // 
+        lblTitle.AutoSize = true;
+        lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.FromArgb(30, 27, 75);
+        lblTitle.Location = new Point(21, 19);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Size = new Size(107, 35);
+        lblTitle.TabIndex = 0;
+        lblTitle.Text = "Reports";
         // 
         // pnlTabs
         // 
-        this.pnlTabs.BackColor = AppTheme.ContentBg;
-        this.pnlTabs.Controls.Add(this.btnTabDaily);
-        this.pnlTabs.Controls.Add(this.btnTabOverdue);
-        this.pnlTabs.Controls.Add(this.btnTabFleet);
-        this.pnlTabs.Controls.Add(this.btnTabRevenue);
-        this.pnlTabs.Dock = DockStyle.Top;
-        this.pnlTabs.Location = new Point(0, 55);
-        this.pnlTabs.Name = "pnlTabs";
-        this.pnlTabs.Size = new Size(965, 38);
-        this.pnlTabs.TabIndex = 1;
-        this.pnlTabs.Paint += new PaintEventHandler(this.pnlTabs_Paint);
-        // 
-        // btnTabRevenue
-        // 
-        this.btnTabRevenue.FlatAppearance.BorderSize = 0;
-        this.btnTabRevenue.FlatStyle = FlatStyle.Flat;
-        this.btnTabRevenue.BackColor = AppTheme.ContentBg;
-        this.btnTabRevenue.ForeColor = AppTheme.TextSecondary;
-        this.btnTabRevenue.Location = new Point(14, 4);
-        this.btnTabRevenue.Name = "btnTabRevenue";
-        this.btnTabRevenue.Size = new Size(120, 30);
-        this.btnTabRevenue.TabIndex = 0;
-        this.btnTabRevenue.Text = "Revenue by Type";
-        this.btnTabRevenue.UseVisualStyleBackColor = true;
-        this.btnTabRevenue.Click += new System.EventHandler(this.btnTabRevenue_Click);
-        // 
-        // btnTabFleet
-        // 
-        this.btnTabFleet.FlatAppearance.BorderSize = 0;
-        this.btnTabFleet.FlatStyle = FlatStyle.Flat;
-        this.btnTabFleet.BackColor = AppTheme.ContentBg;
-        this.btnTabFleet.ForeColor = AppTheme.TextSecondary;
-        this.btnTabFleet.Location = new Point(140, 4);
-        this.btnTabFleet.Name = "btnTabFleet";
-        this.btnTabFleet.Size = new Size(120, 30);
-        this.btnTabFleet.TabIndex = 1;
-        this.btnTabFleet.Text = "Fleet Utilization";
-        this.btnTabFleet.UseVisualStyleBackColor = true;
-        this.btnTabFleet.Click += new System.EventHandler(this.btnTabFleet_Click);
-        // 
-        // btnTabOverdue
-        // 
-        this.btnTabOverdue.FlatAppearance.BorderSize = 0;
-        this.btnTabOverdue.FlatStyle = FlatStyle.Flat;
-        this.btnTabOverdue.BackColor = AppTheme.ContentBg;
-        this.btnTabOverdue.ForeColor = AppTheme.TextSecondary;
-        this.btnTabOverdue.Location = new Point(266, 4);
-        this.btnTabOverdue.Name = "btnTabOverdue";
-        this.btnTabOverdue.Size = new Size(90, 30);
-        this.btnTabOverdue.TabIndex = 2;
-        this.btnTabOverdue.Text = "Overdue";
-        this.btnTabOverdue.UseVisualStyleBackColor = true;
-        this.btnTabOverdue.Click += new System.EventHandler(this.btnTabOverdue_Click);
+        pnlTabs.BackColor = Color.FromArgb(248, 247, 255);
+        pnlTabs.Controls.Add(btnTabDaily);
+        pnlTabs.Controls.Add(btnTabOverdue);
+        pnlTabs.Controls.Add(btnTabFleet);
+        pnlTabs.Controls.Add(btnTabRevenue);
+        pnlTabs.Dock = DockStyle.Top;
+        pnlTabs.Location = new Point(0, 73);
+        pnlTabs.Margin = new Padding(3, 4, 3, 4);
+        pnlTabs.Name = "pnlTabs";
+        pnlTabs.Size = new Size(1103, 51);
+        pnlTabs.TabIndex = 1;
+        pnlTabs.Paint += pnlTabs_Paint;
         // 
         // btnTabDaily
         // 
-        this.btnTabDaily.FlatAppearance.BorderSize = 0;
-        this.btnTabDaily.FlatStyle = FlatStyle.Flat;
-        this.btnTabDaily.BackColor = AppTheme.ContentBg;
-        this.btnTabDaily.ForeColor = AppTheme.TextSecondary;
-        this.btnTabDaily.Location = new Point(362, 4);
-        this.btnTabDaily.Name = "btnTabDaily";
-        this.btnTabDaily.Size = new Size(100, 30);
-        this.btnTabDaily.TabIndex = 3;
-        this.btnTabDaily.Text = "Daily Report";
-        this.btnTabDaily.UseVisualStyleBackColor = true;
-        this.btnTabDaily.Click += new System.EventHandler(this.btnTabDaily_Click);
+        btnTabDaily.BackColor = Color.FromArgb(248, 247, 255);
+        btnTabDaily.FlatAppearance.BorderSize = 0;
+        btnTabDaily.FlatStyle = FlatStyle.Flat;
+        btnTabDaily.ForeColor = Color.FromArgb(107, 114, 128);
+        btnTabDaily.Location = new Point(414, 5);
+        btnTabDaily.Margin = new Padding(3, 4, 3, 4);
+        btnTabDaily.Name = "btnTabDaily";
+        btnTabDaily.Size = new Size(114, 40);
+        btnTabDaily.TabIndex = 3;
+        btnTabDaily.Text = "Daily Report";
+        btnTabDaily.UseVisualStyleBackColor = true;
+        btnTabDaily.Click += btnTabDaily_Click;
+        // 
+        // btnTabOverdue
+        // 
+        btnTabOverdue.BackColor = Color.FromArgb(248, 247, 255);
+        btnTabOverdue.FlatAppearance.BorderSize = 0;
+        btnTabOverdue.FlatStyle = FlatStyle.Flat;
+        btnTabOverdue.ForeColor = Color.FromArgb(107, 114, 128);
+        btnTabOverdue.Location = new Point(304, 5);
+        btnTabOverdue.Margin = new Padding(3, 4, 3, 4);
+        btnTabOverdue.Name = "btnTabOverdue";
+        btnTabOverdue.Size = new Size(103, 40);
+        btnTabOverdue.TabIndex = 2;
+        btnTabOverdue.Text = "Overdue";
+        btnTabOverdue.UseVisualStyleBackColor = true;
+        btnTabOverdue.Click += btnTabOverdue_Click;
+        // 
+        // btnTabFleet
+        // 
+        btnTabFleet.BackColor = Color.FromArgb(248, 247, 255);
+        btnTabFleet.FlatAppearance.BorderSize = 0;
+        btnTabFleet.FlatStyle = FlatStyle.Flat;
+        btnTabFleet.ForeColor = Color.FromArgb(107, 114, 128);
+        btnTabFleet.Location = new Point(160, 5);
+        btnTabFleet.Margin = new Padding(3, 4, 3, 4);
+        btnTabFleet.Name = "btnTabFleet";
+        btnTabFleet.Size = new Size(137, 40);
+        btnTabFleet.TabIndex = 1;
+        btnTabFleet.Text = "Fleet Utilization";
+        btnTabFleet.UseVisualStyleBackColor = true;
+        btnTabFleet.Click += btnTabFleet_Click;
+        // 
+        // btnTabRevenue
+        // 
+        btnTabRevenue.BackColor = Color.FromArgb(248, 247, 255);
+        btnTabRevenue.FlatAppearance.BorderSize = 0;
+        btnTabRevenue.FlatStyle = FlatStyle.Flat;
+        btnTabRevenue.ForeColor = Color.FromArgb(107, 114, 128);
+        btnTabRevenue.Location = new Point(16, 5);
+        btnTabRevenue.Margin = new Padding(3, 4, 3, 4);
+        btnTabRevenue.Name = "btnTabRevenue";
+        btnTabRevenue.Size = new Size(137, 40);
+        btnTabRevenue.TabIndex = 0;
+        btnTabRevenue.Text = "Revenue by Type";
+        btnTabRevenue.UseVisualStyleBackColor = true;
+        btnTabRevenue.Click += btnTabRevenue_Click;
         // 
         // pnlStats
         // 
-        this.pnlStats.BackColor = AppTheme.ContentBg;
-        this.pnlStats.Controls.Add(this.pnlStat3);
-        this.pnlStats.Controls.Add(this.pnlStat2);
-        this.pnlStats.Controls.Add(this.pnlStat1);
-        this.pnlStats.Dock = DockStyle.Top;
-        this.pnlStats.Location = new Point(0, 93);
-        this.pnlStats.Name = "pnlStats";
-        this.pnlStats.Padding = new Padding(14, 8, 14, 8);
-        this.pnlStats.Size = new Size(965, 85);
-        this.pnlStats.TabIndex = 2;
-        // 
-        // pnlStat1
-        // 
-        this.pnlStat1.BackColor = Color.White;
-        this.pnlStat1.BorderStyle = BorderStyle.FixedSingle;
-        this.pnlStat1.Controls.Add(this.lblStat1Label);
-        this.pnlStat1.Controls.Add(this.lblStat1Val);
-        this.pnlStat1.Location = new Point(14, 8);
-        this.pnlStat1.Name = "pnlStat1";
-        this.pnlStat1.Size = new Size(180, 69);
-        this.pnlStat1.TabIndex = 0;
-        // 
-        // lblStat1Val
-        // 
-        this.lblStat1Val.AutoSize = true;
-        this.lblStat1Val.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblStat1Val.ForeColor = AppTheme.TextPrimary;
-        this.lblStat1Val.Location = new Point(12, 8);
-        this.lblStat1Val.Name = "lblStat1Val";
-        this.lblStat1Val.Size = new Size(28, 32);
-        this.lblStat1Val.TabIndex = 0;
-        this.lblStat1Val.Text = "0";
-        // 
-        // lblStat1Label
-        // 
-        this.lblStat1Label.AutoSize = true;
-        this.lblStat1Label.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblStat1Label.ForeColor = AppTheme.TextSecondary;
-        this.lblStat1Label.Location = new Point(12, 42);
-        this.lblStat1Label.Name = "lblStat1Label";
-        this.lblStat1Label.Size = new Size(27, 13);
-        this.lblStat1Label.TabIndex = 1;
-        this.lblStat1Label.Text = "Stat";
-        // 
-        // pnlStat2
-        // 
-        this.pnlStat2.BackColor = Color.White;
-        this.pnlStat2.BorderStyle = BorderStyle.FixedSingle;
-        this.pnlStat2.Controls.Add(this.lblStat2Label);
-        this.pnlStat2.Controls.Add(this.lblStat2Val);
-        this.pnlStat2.Location = new Point(200, 8);
-        this.pnlStat2.Name = "pnlStat2";
-        this.pnlStat2.Size = new Size(180, 69);
-        this.pnlStat2.TabIndex = 1;
-        // 
-        // lblStat2Val
-        // 
-        this.lblStat2Val.AutoSize = true;
-        this.lblStat2Val.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblStat2Val.ForeColor = AppTheme.TextPrimary;
-        this.lblStat2Val.Location = new Point(12, 8);
-        this.lblStat2Val.Name = "lblStat2Val";
-        this.lblStat2Val.Size = new Size(28, 32);
-        this.lblStat2Val.TabIndex = 0;
-        this.lblStat2Val.Text = "0";
-        // 
-        // lblStat2Label
-        // 
-        this.lblStat2Label.AutoSize = true;
-        this.lblStat2Label.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblStat2Label.ForeColor = AppTheme.TextSecondary;
-        this.lblStat2Label.Location = new Point(12, 42);
-        this.lblStat2Label.Name = "lblStat2Label";
-        this.lblStat2Label.Size = new Size(27, 13);
-        this.lblStat2Label.TabIndex = 1;
-        this.lblStat2Label.Text = "Stat";
+        pnlStats.BackColor = Color.FromArgb(248, 247, 255);
+        pnlStats.Controls.Add(pnlStat3);
+        pnlStats.Controls.Add(pnlStat2);
+        pnlStats.Controls.Add(pnlStat1);
+        pnlStats.Dock = DockStyle.Top;
+        pnlStats.Location = new Point(0, 124);
+        pnlStats.Margin = new Padding(3, 4, 3, 4);
+        pnlStats.Name = "pnlStats";
+        pnlStats.Padding = new Padding(16, 11, 16, 11);
+        pnlStats.Size = new Size(1103, 113);
+        pnlStats.TabIndex = 2;
         // 
         // pnlStat3
         // 
-        this.pnlStat3.BackColor = Color.White;
-        this.pnlStat3.BorderStyle = BorderStyle.FixedSingle;
-        this.pnlStat3.Controls.Add(this.lblStat3Label);
-        this.pnlStat3.Controls.Add(this.lblStat3Val);
-        this.pnlStat3.Location = new Point(386, 8);
-        this.pnlStat3.Name = "pnlStat3";
-        this.pnlStat3.Size = new Size(180, 69);
-        this.pnlStat3.TabIndex = 2;
-        // 
-        // lblStat3Val
-        // 
-        this.lblStat3Val.AutoSize = true;
-        this.lblStat3Val.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblStat3Val.ForeColor = AppTheme.TextPrimary;
-        this.lblStat3Val.Location = new Point(12, 8);
-        this.lblStat3Val.Name = "lblStat3Val";
-        this.lblStat3Val.Size = new Size(28, 32);
-        this.lblStat3Val.TabIndex = 0;
-        this.lblStat3Val.Text = "0";
+        pnlStat3.BackColor = Color.White;
+        pnlStat3.BorderStyle = BorderStyle.FixedSingle;
+        pnlStat3.Controls.Add(lblStat3Label);
+        pnlStat3.Controls.Add(lblStat3Val);
+        pnlStat3.Location = new Point(441, 11);
+        pnlStat3.Margin = new Padding(3, 4, 3, 4);
+        pnlStat3.Name = "pnlStat3";
+        pnlStat3.Size = new Size(205, 91);
+        pnlStat3.TabIndex = 2;
         // 
         // lblStat3Label
         // 
-        this.lblStat3Label.AutoSize = true;
-        this.lblStat3Label.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblStat3Label.ForeColor = AppTheme.TextSecondary;
-        this.lblStat3Label.Location = new Point(12, 42);
-        this.lblStat3Label.Name = "lblStat3Label";
-        this.lblStat3Label.Size = new Size(27, 13);
-        this.lblStat3Label.TabIndex = 1;
-        this.lblStat3Label.Text = "Stat";
+        lblStat3Label.AutoSize = true;
+        lblStat3Label.Font = new Font("Segoe UI", 8F);
+        lblStat3Label.ForeColor = Color.FromArgb(107, 114, 128);
+        lblStat3Label.Location = new Point(14, 56);
+        lblStat3Label.Name = "lblStat3Label";
+        lblStat3Label.Size = new Size(33, 19);
+        lblStat3Label.TabIndex = 1;
+        lblStat3Label.Text = "Stat";
+        // 
+        // lblStat3Val
+        // 
+        lblStat3Val.AutoSize = true;
+        lblStat3Val.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblStat3Val.ForeColor = Color.FromArgb(30, 27, 75);
+        lblStat3Val.Location = new Point(14, 11);
+        lblStat3Val.Name = "lblStat3Val";
+        lblStat3Val.Size = new Size(35, 41);
+        lblStat3Val.TabIndex = 0;
+        lblStat3Val.Text = "0";
+        // 
+        // pnlStat2
+        // 
+        pnlStat2.BackColor = Color.White;
+        pnlStat2.BorderStyle = BorderStyle.FixedSingle;
+        pnlStat2.Controls.Add(lblStat2Label);
+        pnlStat2.Controls.Add(lblStat2Val);
+        pnlStat2.Location = new Point(229, 11);
+        pnlStat2.Margin = new Padding(3, 4, 3, 4);
+        pnlStat2.Name = "pnlStat2";
+        pnlStat2.Size = new Size(205, 91);
+        pnlStat2.TabIndex = 1;
+        // 
+        // lblStat2Label
+        // 
+        lblStat2Label.AutoSize = true;
+        lblStat2Label.Font = new Font("Segoe UI", 8F);
+        lblStat2Label.ForeColor = Color.FromArgb(107, 114, 128);
+        lblStat2Label.Location = new Point(14, 56);
+        lblStat2Label.Name = "lblStat2Label";
+        lblStat2Label.Size = new Size(33, 19);
+        lblStat2Label.TabIndex = 1;
+        lblStat2Label.Text = "Stat";
+        // 
+        // lblStat2Val
+        // 
+        lblStat2Val.AutoSize = true;
+        lblStat2Val.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblStat2Val.ForeColor = Color.FromArgb(30, 27, 75);
+        lblStat2Val.Location = new Point(14, 11);
+        lblStat2Val.Name = "lblStat2Val";
+        lblStat2Val.Size = new Size(35, 41);
+        lblStat2Val.TabIndex = 0;
+        lblStat2Val.Text = "0";
+        // 
+        // pnlStat1
+        // 
+        pnlStat1.BackColor = Color.White;
+        pnlStat1.BorderStyle = BorderStyle.FixedSingle;
+        pnlStat1.Controls.Add(lblStat1Label);
+        pnlStat1.Controls.Add(lblStat1Val);
+        pnlStat1.Location = new Point(16, 11);
+        pnlStat1.Margin = new Padding(3, 4, 3, 4);
+        pnlStat1.Name = "pnlStat1";
+        pnlStat1.Size = new Size(205, 91);
+        pnlStat1.TabIndex = 0;
+        // 
+        // lblStat1Label
+        // 
+        lblStat1Label.AutoSize = true;
+        lblStat1Label.Font = new Font("Segoe UI", 8F);
+        lblStat1Label.ForeColor = Color.FromArgb(107, 114, 128);
+        lblStat1Label.Location = new Point(14, 56);
+        lblStat1Label.Name = "lblStat1Label";
+        lblStat1Label.Size = new Size(33, 19);
+        lblStat1Label.TabIndex = 1;
+        lblStat1Label.Text = "Stat";
+        // 
+        // lblStat1Val
+        // 
+        lblStat1Val.AutoSize = true;
+        lblStat1Val.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblStat1Val.ForeColor = Color.FromArgb(30, 27, 75);
+        lblStat1Val.Location = new Point(14, 11);
+        lblStat1Val.Name = "lblStat1Val";
+        lblStat1Val.Size = new Size(35, 41);
+        lblStat1Val.TabIndex = 0;
+        lblStat1Val.Text = "0";
         // 
         // pnlGrid
         // 
-        this.pnlGrid.BackColor = AppTheme.ContentBg;
-        this.pnlGrid.Controls.Add(this.dgvReport);
-        this.pnlGrid.Dock = DockStyle.Fill;
-        this.pnlGrid.Location = new Point(0, 178);
-        this.pnlGrid.Name = "pnlGrid";
-        this.pnlGrid.Padding = new Padding(14, 0, 14, 14);
-        this.pnlGrid.Size = new Size(965, 502);
-        this.pnlGrid.TabIndex = 3;
+        pnlGrid.BackColor = Color.FromArgb(248, 247, 255);
+        pnlGrid.Controls.Add(dgvReport);
+        pnlGrid.Dock = DockStyle.Fill;
+        pnlGrid.Location = new Point(0, 237);
+        pnlGrid.Margin = new Padding(3, 4, 3, 4);
+        pnlGrid.Name = "pnlGrid";
+        pnlGrid.Padding = new Padding(16, 0, 16, 19);
+        pnlGrid.Size = new Size(1103, 670);
+        pnlGrid.TabIndex = 3;
         // 
         // dgvReport
         // 
-        this.dgvReport.Dock = DockStyle.Fill;
-        this.dgvReport.Location = new Point(14, 0);
-        this.dgvReport.Name = "dgvReport";
-        this.dgvReport.Size = new Size(937, 488);
-        this.dgvReport.TabIndex = 0;
+        dgvReport.ColumnHeadersHeight = 29;
+        dgvReport.Dock = DockStyle.Fill;
+        dgvReport.Location = new Point(16, 0);
+        dgvReport.Margin = new Padding(3, 4, 3, 4);
+        dgvReport.Name = "dgvReport";
+        dgvReport.RowHeadersWidth = 51;
+        dgvReport.Size = new Size(1071, 651);
+        dgvReport.TabIndex = 0;
         // 
         // ReportsControl
         // 
-        this.AutoScaleDimensions = new SizeF(7F, 15F);
-        this.AutoScaleMode = AutoScaleMode.Font;
-        this.BackColor = AppTheme.ContentBg;
-        this.Controls.Add(this.pnlGrid);
-        this.Controls.Add(this.pnlStats);
-        this.Controls.Add(this.pnlTabs);
-        this.Controls.Add(this.pnlTopBar);
-        this.Name = "ReportsControl";
-        this.Size = new Size(965, 680);
-        this.pnlTopBar.ResumeLayout(false);
-        this.pnlTopBar.PerformLayout();
-        this.pnlTabs.ResumeLayout(false);
-        this.pnlStats.ResumeLayout(false);
-        this.pnlStat3.ResumeLayout(false);
-        this.pnlStat3.PerformLayout();
-        this.pnlStat2.ResumeLayout(false);
-        this.pnlStat2.PerformLayout();
-        this.pnlStat1.ResumeLayout(false);
-        this.pnlStat1.PerformLayout();
-        this.pnlGrid.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this.dgvReport)).EndInit();
-        this.ResumeLayout(false);
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(248, 247, 255);
+        Controls.Add(pnlGrid);
+        Controls.Add(pnlStats);
+        Controls.Add(pnlTabs);
+        Controls.Add(pnlTopBar);
+        Margin = new Padding(3, 4, 3, 4);
+        Name = "ReportsControl";
+        Size = new Size(1103, 907);
+        pnlTopBar.ResumeLayout(false);
+        pnlTopBar.PerformLayout();
+        pnlTabs.ResumeLayout(false);
+        pnlStats.ResumeLayout(false);
+        pnlStat3.ResumeLayout(false);
+        pnlStat3.PerformLayout();
+        pnlStat2.ResumeLayout(false);
+        pnlStat2.PerformLayout();
+        pnlStat1.ResumeLayout(false);
+        pnlStat1.PerformLayout();
+        pnlGrid.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)dgvReport).EndInit();
+        ResumeLayout(false);
 
-        AppTheme.StyleDataGridView(this.dgvReport);
+        AppTheme.StyleDataGridView(dgvReport);
     }
 }

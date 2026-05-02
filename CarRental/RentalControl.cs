@@ -17,14 +17,32 @@ public partial class RentalControl : UserControl
     {
         InitializeComponent();
         Load += RentalControl_Load;
+        DataRefreshNotifier.DataChanged += HandleDataChanged;
+        Disposed += (_, _) => DataRefreshNotifier.DataChanged -= HandleDataChanged;
     }
+    
 
     private void RentalControl_Load(object sender, EventArgs e)
     {
-        dtpStart.Value = DateTime.Today;
-        dtpEnd.Value = DateTime.Today.AddDays(1);
+        ResetRentalSelection();
         LoadAvailableVehicles();
         UpdateSummary();
+    }
+
+    private void HandleDataChanged()
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (InvokeRequired)
+        {
+            BeginInvoke((Action)RefreshAvailableVehicles);
+            return;
+        }
+
+        RefreshAvailableVehicles();
     }
 
     private void LoadAvailableVehicles()
@@ -32,6 +50,26 @@ public partial class RentalControl : UserControl
         dgvAvailable.DataSource = db.GetAvailableVehicles();
         ApplyGridConfiguration();
         EnsureSelectColumn();
+    }
+
+    private void RefreshAvailableVehicles()
+    {
+        ResetRentalSelection();
+        LoadAvailableVehicles();
+        UpdateSummary();
+    }
+
+    private void ResetRentalSelection()
+    {
+        selectedVehicleID = -1;
+        selectedDailyRate = 0;
+        dtpStart.Value = DateTime.Today;
+        dtpEnd.Value = DateTime.Today.AddDays(1);
+
+        foreach (DataGridViewRow row in dgvAvailable.Rows)
+        {
+            row.DefaultCellStyle.BackColor = Color.White;
+        }
     }
 
     private void ApplyGridConfiguration()
@@ -51,17 +89,7 @@ public partial class RentalControl : UserControl
 
     private void EnsureSelectColumn()
     {
-        if (dgvAvailable.Columns["colSelect"] == null)
-        {
-            dgvAvailable.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "colSelect",
-                HeaderText = string.Empty,
-                Text = "Select",
-                UseColumnTextForButtonValue = true,
-                Width = 70
-            });
-        }
+        // Action buttons are now outside the grid
     }
 
     private void SetHeaderIfExists(string columnName, string headerText)
@@ -97,19 +125,28 @@ public partial class RentalControl : UserControl
         }
     }
 
-    private void dgvAvailable_CellClick(object sender, DataGridViewCellEventArgs e)
+    private void dgvAvailable_SelectionChanged(object sender, EventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        UpdateActionButtonsState();
+    }
+
+    private void UpdateActionButtonsState()
+    {
+        var hasSelection = dgvAvailable.SelectedRows.Count > 0;
+        if (btnSelect != null)
+        {
+            btnSelect.Enabled = hasSelection;
+        }
+    }
+
+    private void btnSelect_Click(object sender, EventArgs e)
+    {
+        if (dgvAvailable.SelectedRows.Count == 0)
         {
             return;
         }
 
-        if (dgvAvailable.Columns[e.ColumnIndex].Name != "colSelect")
-        {
-            return;
-        }
-
-        var row = dgvAvailable.Rows[e.RowIndex];
+        var row = dgvAvailable.SelectedRows[0];
         if (row.Cells["VehicleID"].Value == null || row.Cells["DailyRate"].Value == null)
         {
             return;
@@ -125,6 +162,18 @@ public partial class RentalControl : UserControl
 
         row.DefaultCellStyle.BackColor = AppTheme.PurpleLight;
         UpdateSummary();
+    }
+
+    private void dgvAvailable_CellClick(object sender, DataGridViewCellEventArgs e)
+    {
+        if (e.RowIndex < 0)
+        {
+            return;
+        }
+
+        dgvAvailable.ClearSelection();
+        dgvAvailable.Rows[e.RowIndex].Selected = true;
+        UpdateActionButtonsState();
     }
 
     private void dtpStart_ValueChanged(object sender, EventArgs e)
@@ -203,8 +252,8 @@ public partial class RentalControl : UserControl
 
         try
         {
-            int rentalID = GetNextIdentity("RentalID", "Rentals");
-            int paymentID = GetNextIdentity("PaymentID", "Payments");
+            int rentalID = GetNextIdentity("RentalID", "Rental");
+            int paymentID = GetNextIdentity("PaymentID", "Payment");
 
             db.CreateRental(rentalID, ssn, selectedVehicleID, paymentID, startDate, endDate, cost);
 
@@ -214,7 +263,9 @@ public partial class RentalControl : UserControl
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
 
-            ResetForm();
+            ResetRentalSelection();
+            LoadAvailableVehicles();
+            UpdateSummary();
         }
         catch (Exception ex)
         {
@@ -274,15 +325,7 @@ public partial class RentalControl : UserControl
     {
         txtSSN.Clear();
         txtCustomerName.Clear();
-        selectedVehicleID = -1;
-        selectedDailyRate = 0;
-        foreach (DataGridViewRow row in dgvAvailable.Rows)
-        {
-            row.DefaultCellStyle.BackColor = Color.White;
-        }
-
-        dtpStart.Value = DateTime.Today;
-        dtpEnd.Value = DateTime.Today.AddDays(1);
+        ResetRentalSelection();
         UpdateSummary();
     }
 

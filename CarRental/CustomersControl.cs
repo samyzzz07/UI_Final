@@ -12,11 +12,13 @@ public partial class CustomersControl : UserControl
     {
         InitializeComponent();
         Load += CustomersControl_Load;
+        DataRefreshNotifier.DataChanged += HandleDataChanged;
+        Disposed += (_, _) => DataRefreshNotifier.DataChanged -= HandleDataChanged;
     }
 
     private void CustomersControl_Load(object sender, EventArgs e)
     {
-        LoadCustomers();
+        RefreshCustomers();
     }
 
     private void LoadCustomers()
@@ -24,6 +26,35 @@ public partial class CustomersControl : UserControl
         dgvCustomers.DataSource = db.GetAllCustomers();
         ApplyGridConfiguration();
         EnsureActionColumns();
+    }
+
+    private void RefreshCustomers()
+    {
+        if (string.IsNullOrWhiteSpace(txtSearch.Text))
+        {
+            LoadCustomers();
+            return;
+        }
+
+        dgvCustomers.DataSource = db.SearchCustomers(txtSearch.Text);
+        ApplyGridConfiguration();
+        EnsureActionColumns();
+    }
+
+    private void HandleDataChanged()
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (InvokeRequired)
+        {
+            BeginInvoke((Action)RefreshCustomers);
+            return;
+        }
+
+        RefreshCustomers();
     }
 
     private void ApplyGridConfiguration()
@@ -48,29 +79,7 @@ public partial class CustomersControl : UserControl
 
     private void EnsureActionColumns()
     {
-        if (dgvCustomers.Columns["colEdit"] == null)
-        {
-            dgvCustomers.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "colEdit",
-                HeaderText = string.Empty,
-                Text = "Edit",
-                UseColumnTextForButtonValue = true,
-                Width = 70
-            });
-        }
-
-        if (dgvCustomers.Columns["colDelete"] == null)
-        {
-            dgvCustomers.Columns.Add(new DataGridViewButtonColumn
-            {
-                Name = "colDelete",
-                HeaderText = string.Empty,
-                Text = "Delete",
-                UseColumnTextForButtonValue = true,
-                Width = 70
-            });
-        }
+        // Action buttons are now outside the grid
     }
 
     private void SetHeaderIfExists(string columnName, string headerText)
@@ -96,50 +105,63 @@ public partial class CustomersControl : UserControl
         EnsureActionColumns();
     }
 
-    private void dgvCustomers_CellClick(object sender, DataGridViewCellEventArgs e)
+    private void dgvCustomers_SelectionChanged(object sender, EventArgs e)
     {
-        if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        UpdateActionButtonsState();
+    }
+
+    private void UpdateActionButtonsState()
+    {
+        var hasSelection = dgvCustomers.SelectedRows.Count > 0;
+        btnEdit.Enabled = hasSelection;
+        btnDelete.Enabled = hasSelection;
+    }
+
+    private void btnEdit_Click(object sender, EventArgs e)
+    {
+        if (dgvCustomers.SelectedRows.Count == 0)
         {
             return;
         }
 
-        var columnName = dgvCustomers.Columns[e.ColumnIndex].Name;
-        var ssnValue = dgvCustomers.Rows[e.RowIndex].Cells["SSN"].Value;
+        var ssnValue = dgvCustomers.SelectedRows[0].Cells["SSN"].Value;
         if (ssnValue == null || !int.TryParse(ssnValue.ToString(), out var ssn))
         {
             return;
         }
 
-        if (columnName == "colEdit")
-        {
-            using var form = new CustomerEditForm(ssn);
-            if (form.ShowDialog() == DialogResult.OK)
-            {
-                LoadCustomers();
-            }
-        }
-        else if (columnName == "colDelete")
-        {
-            var result = MessageBox.Show(
-                "Delete this customer?",
-                "Confirm Delete",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+        using var form = new CustomerEditForm(ssn);
+        form.ShowDialog();
+    }
 
-            if (result == DialogResult.Yes)
-            {
-                db.DeleteCustomer(ssn);
-                LoadCustomers();
-            }
+    private void btnDelete_Click(object sender, EventArgs e)
+    {
+        if (dgvCustomers.SelectedRows.Count == 0)
+        {
+            return;
+        }
+
+        var ssnValue = dgvCustomers.SelectedRows[0].Cells["SSN"].Value;
+        if (ssnValue == null || !int.TryParse(ssnValue.ToString(), out var ssn))
+        {
+            return;
+        }
+
+        var result = MessageBox.Show(
+            "Delete this customer?",
+            "Confirm Delete",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+
+        if (result == DialogResult.Yes)
+        {
+            db.DeleteCustomer(ssn);
         }
     }
 
     private void btnAddCustomer_Click(object sender, EventArgs e)
     {
         using var form = new CustomerEditForm(0);
-        if (form.ShowDialog() == DialogResult.OK)
-        {
-            LoadCustomers();
-        }
+        form.ShowDialog();
     }
 }

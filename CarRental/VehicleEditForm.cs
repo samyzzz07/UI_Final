@@ -10,11 +10,11 @@ public partial class VehicleEditForm : Form
 {
     private readonly int vehicleId;
     private readonly CarsDB db = new CarsDB();
+    private readonly SuppliersDB suppliersDb = new SuppliersDB();
 
     public VehicleEditForm(int vehicleId)
     {
         InitializeComponent();
-        LogoutButtonHelper.AddLogoutButton(this);
         this.vehicleId = vehicleId;
         Text = vehicleId == 0 ? "Add Vehicle" : "Edit Vehicle";
         lblTitle.Text = Text;
@@ -26,11 +26,17 @@ public partial class VehicleEditForm : Form
         if (vehicleId > 0)
         {
             txtVehicleID.Enabled = false;
+            lblSupplier.Visible = false;
+            cmbSupplier.Visible = false;
+            tblForm.RowStyles[11].Height = 0;
+            LoadFamilies();
             LoadVehicle();
         }
         else
         {
             txtVehicleID.Enabled = true;
+            LoadFamilies();
+            LoadSuppliers();
         }
     }
 
@@ -56,7 +62,7 @@ public partial class VehicleEditForm : Form
         }
 
         txtVehicleID.Text = reader["VehicleID"]?.ToString();
-        txtFamily.Text = reader["Family"]?.ToString();
+        cmbFamily.SelectedValue = reader["Family"]?.ToString();
         cmbType.SelectedItem = reader["VType"]?.ToString();
         nudYear.Value = Convert.ToDecimal(reader["VYear"]);
         cmbStatus.SelectedItem = reader["VStatus"]?.ToString();
@@ -67,9 +73,53 @@ public partial class VehicleEditForm : Form
         nudMileage.Value = Convert.ToDecimal(reader["Mileage"]);
     }
 
+    private void LoadFamilies()
+    {
+        DataTable table = db.GetAllFamilies();
+
+        if (table.Rows.Count == 0)
+        {
+            MessageBox.Show(
+                "No families found. Please add a family to the database.",
+                "Add Vehicle",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            DialogResult = DialogResult.Cancel;
+            Close();
+            return;
+        }
+
+        cmbFamily.DisplayMember = "VehicleFamily";
+        cmbFamily.ValueMember = "VehicleFamily";
+        cmbFamily.DataSource = table;
+        cmbFamily.SelectedIndex = -1;
+    }
+
+    private void LoadSuppliers()
+    {
+        DataTable table = suppliersDb.GetAllSuppliers();
+
+        if (table.Rows.Count == 0)
+        {
+            MessageBox.Show(
+                "No suppliers found. Add a supplier first.",
+                "Add Vehicle",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            DialogResult = DialogResult.Cancel;
+            Close();
+            return;
+        }
+
+        cmbSupplier.DisplayMember = "SupplierName";
+        cmbSupplier.ValueMember = "SupplierID";
+        cmbSupplier.DataSource = table;
+        cmbSupplier.SelectedIndex = -1;
+    }
+
     private void btnSave_Click(object sender, EventArgs e)
     {
-        if (!ValidateInputs(out var vehicleIdValue, out var family, out var type, out var status, out var colour, out var origin, out var plate, out var year, out var rate, out var mileage))
+        if (!ValidateInputs(out var vehicleIdValue, out var family, out var type, out var status, out var colour, out var origin, out var plate, out var year, out var rate, out var mileage, out var supplierId))
         {
             return;
         }
@@ -78,7 +128,7 @@ public partial class VehicleEditForm : Form
         {
             if (vehicleId == 0)
             {
-                db.AddVehicle(vehicleIdValue, status, type, family, year, colour, origin, plate, rate, mileage);
+                db.AddVehicle(vehicleIdValue, status, type, family, year, colour, origin, plate, rate, mileage, supplierId);
             }
             else
             {
@@ -108,7 +158,8 @@ public partial class VehicleEditForm : Form
         out string plate,
         out int year,
         out int rate,
-        out int mileage)
+        out int mileage,
+        out int supplierId)
     {
         vehicleIdValue = 0;
         family = string.Empty;
@@ -120,6 +171,7 @@ public partial class VehicleEditForm : Form
         year = 0;
         rate = 0;
         mileage = 0;
+        supplierId = 0;
 
         if (vehicleId == 0 && !int.TryParse(txtVehicleID.Text.Trim(), out vehicleIdValue))
         {
@@ -127,7 +179,6 @@ public partial class VehicleEditForm : Form
             return false;
         }
 
-        family = txtFamily.Text.Trim();
         type = cmbType.SelectedItem?.ToString() ?? string.Empty;
         status = cmbStatus.SelectedItem?.ToString() ?? string.Empty;
         colour = txtColour.Text.Trim();
@@ -137,8 +188,24 @@ public partial class VehicleEditForm : Form
         rate = (int)nudRate.Value;
         mileage = (int)nudMileage.Value;
 
-        if (string.IsNullOrWhiteSpace(family) ||
-            string.IsNullOrWhiteSpace(type) ||
+        if (cmbFamily.SelectedValue == null || string.IsNullOrWhiteSpace(cmbFamily.SelectedValue.ToString()))
+        {
+            MessageBox.Show("Please select a family.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+
+        family = cmbFamily.SelectedValue.ToString() ?? string.Empty;
+
+        if (vehicleId == 0)
+        {
+            if (cmbSupplier.SelectedValue == null || !int.TryParse(cmbSupplier.SelectedValue.ToString(), out supplierId))
+            {
+                MessageBox.Show("Please select a supplier.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(type) ||
             string.IsNullOrWhiteSpace(status) ||
             string.IsNullOrWhiteSpace(colour) ||
             string.IsNullOrWhiteSpace(origin) ||

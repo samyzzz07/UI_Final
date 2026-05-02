@@ -3,7 +3,6 @@ using System.Data;
 using System.Windows.Forms;
 using CarRental.DB;
 using Microsoft.Data.SqlClient;
-
 namespace CarRental;
 
 public partial class LoginForm : Form
@@ -11,6 +10,14 @@ public partial class LoginForm : Form
     public LoginForm()
     {
         InitializeComponent();
+
+    }
+
+    public void ResetForLogout()
+    {
+        txtSSN.Clear();
+        txtPassword.Clear();
+        txtSSN.Focus();
     }
 
     private void btnLogin_Click(object sender, EventArgs e)

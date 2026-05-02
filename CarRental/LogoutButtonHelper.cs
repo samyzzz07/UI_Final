@@ -33,17 +33,18 @@ public static class LogoutButtonHelper
 
     private static void Logout(Form currentForm)
     {
-        var loginForm = new LoginForm();
-        loginForm.Show();
-        var openForms = Application.OpenForms.Cast<Form>().ToList();
-        foreach (var form in openForms)
-        {
-            if (ReferenceEquals(form, loginForm))
-            {
-                continue;
-            }
+        var loginForm = Application.OpenForms.OfType<LoginForm>().FirstOrDefault() ?? new LoginForm();
+        loginForm.ResetForLogout();
 
-            form.Close();
+        if (!loginForm.Visible)
+        {
+            loginForm.Show();
         }
+
+        loginForm.WindowState = FormWindowState.Normal;
+        loginForm.BringToFront();
+        loginForm.Activate();
+
+        currentForm.Close();
     }
 }

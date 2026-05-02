@@ -12,6 +12,8 @@ partial class ReturnsControl
     private Panel pnlContent;
     private Panel pnlCards;
     private DataGridView dgvReturns;
+    private Panel pnlActions;
+    private Button btnProcess;
 
     protected override void Dispose(bool disposing)
     {
@@ -24,96 +26,137 @@ partial class ReturnsControl
 
     private void InitializeComponent()
     {
-        this.pnlTopBar = new Panel();
-        this.lblSubtitle = new Label();
-        this.lblTitle = new Label();
-        this.pnlContent = new Panel();
-        this.pnlCards = new Panel();
-        this.dgvReturns = new DataGridView();
-        this.pnlTopBar.SuspendLayout();
-        this.pnlContent.SuspendLayout();
-        this.pnlCards.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)(this.dgvReturns)).BeginInit();
-        this.SuspendLayout();
+        pnlTopBar = new Panel();
+        lblSubtitle = new Label();
+        lblTitle = new Label();
+        pnlContent = new Panel();
+        pnlCards = new Panel();
+        dgvReturns = new DataGridView();
+        pnlActions = new Panel();
+        btnProcess = new Button();
+        pnlTopBar.SuspendLayout();
+        pnlContent.SuspendLayout();
+        pnlCards.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvReturns).BeginInit();
+        pnlActions.SuspendLayout();
+        SuspendLayout();
         // 
         // pnlTopBar
         // 
-        this.pnlTopBar.BackColor = Color.White;
-        this.pnlTopBar.Controls.Add(this.lblSubtitle);
-        this.pnlTopBar.Controls.Add(this.lblTitle);
-        this.pnlTopBar.Dock = DockStyle.Top;
-        this.pnlTopBar.Location = new Point(0, 0);
-        this.pnlTopBar.Name = "pnlTopBar";
-        this.pnlTopBar.Size = new Size(965, 55);
-        this.pnlTopBar.TabIndex = 0;
-        // 
-        // lblTitle
-        // 
-        this.lblTitle.AutoSize = true;
-        this.lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point);
-        this.lblTitle.ForeColor = AppTheme.TextPrimary;
-        this.lblTitle.Location = new Point(18, 10);
-        this.lblTitle.Name = "lblTitle";
-        this.lblTitle.Size = new Size(160, 28);
-        this.lblTitle.TabIndex = 0;
-        this.lblTitle.Text = "Process Returns";
+        pnlTopBar.BackColor = Color.White;
+        pnlTopBar.Controls.Add(lblSubtitle);
+        pnlTopBar.Controls.Add(lblTitle);
+        pnlTopBar.Dock = DockStyle.Top;
+        pnlTopBar.Location = new Point(0, 0);
+        pnlTopBar.Margin = new Padding(3, 4, 3, 4);
+        pnlTopBar.Name = "pnlTopBar";
+        pnlTopBar.Size = new Size(1103, 73);
+        pnlTopBar.TabIndex = 0;
         // 
         // lblSubtitle
         // 
-        this.lblSubtitle.AutoSize = true;
-        this.lblSubtitle.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-        this.lblSubtitle.ForeColor = AppTheme.PurpleMid;
-        this.lblSubtitle.Location = new Point(18, 34);
-        this.lblSubtitle.Name = "lblSubtitle";
-        this.lblSubtitle.Size = new Size(93, 15);
-        this.lblSubtitle.TabIndex = 1;
-        this.lblSubtitle.Text = "Pending returns";
+        lblSubtitle.AutoSize = true;
+        lblSubtitle.Font = new Font("Segoe UI", 9F);
+        lblSubtitle.ForeColor = Color.FromArgb(124, 58, 237);
+        lblSubtitle.Location = new Point(21, 45);
+        lblSubtitle.Name = "lblSubtitle";
+        lblSubtitle.Size = new Size(111, 20);
+        lblSubtitle.TabIndex = 1;
+        lblSubtitle.Text = "Pending returns";
+        // 
+        // lblTitle
+        // 
+        lblTitle.AutoSize = true;
+        lblTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.FromArgb(30, 27, 75);
+        lblTitle.Location = new Point(21, 13);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Size = new Size(200, 35);
+        lblTitle.TabIndex = 0;
+        lblTitle.Text = "Process Returns";
         // 
         // pnlContent
         // 
-        this.pnlContent.BackColor = AppTheme.ContentBg;
-        this.pnlContent.Controls.Add(this.pnlCards);
-        this.pnlContent.Dock = DockStyle.Fill;
-        this.pnlContent.Location = new Point(0, 55);
-        this.pnlContent.Name = "pnlContent";
-        this.pnlContent.Padding = new Padding(14);
-        this.pnlContent.Size = new Size(965, 625);
-        this.pnlContent.TabIndex = 1;
+        pnlContent.BackColor = Color.FromArgb(248, 247, 255);
+        // add action panel first so DockStyle.Fill respects bottom reserved space
+        pnlContent.Controls.Add(pnlActions);
+        pnlContent.Controls.Add(pnlCards);
+        pnlContent.Dock = DockStyle.Fill;
+        pnlContent.Location = new Point(0, 73);
+        pnlContent.Margin = new Padding(3, 4, 3, 4);
+        pnlContent.Name = "pnlContent";
+        pnlContent.Padding = new Padding(16, 19, 16, 19);
+        pnlContent.Size = new Size(1103, 834);
+        pnlContent.TabIndex = 1;
         // 
         // pnlCards
         // 
-        this.pnlCards.AutoScroll = true;
-        this.pnlCards.Controls.Add(this.dgvReturns);
-        this.pnlCards.Dock = DockStyle.Fill;
-        this.pnlCards.Location = new Point(14, 14);
-        this.pnlCards.Name = "pnlCards";
-        this.pnlCards.Size = new Size(937, 597);
-        this.pnlCards.TabIndex = 0;
+        pnlCards.AutoScroll = true;
+        pnlCards.Controls.Add(dgvReturns);
+        pnlCards.Dock = DockStyle.Fill;
+        pnlCards.Location = new Point(16, 19);
+        pnlCards.Margin = new Padding(3, 4, 3, 4);
+        pnlCards.Name = "pnlCards";
+        pnlCards.Size = new Size(1071, 720);
+        pnlCards.TabIndex = 0;
         // 
         // dgvReturns
         // 
-        this.dgvReturns.Dock = DockStyle.Fill;
-        this.dgvReturns.Location = new Point(0, 0);
-        this.dgvReturns.Name = "dgvReturns";
-        this.dgvReturns.Size = new Size(937, 597);
-        this.dgvReturns.TabIndex = 0;
-        this.dgvReturns.CellClick += new DataGridViewCellEventHandler(this.dgvReturns_CellClick);
+        dgvReturns.ColumnHeadersHeight = 29;
+        dgvReturns.Dock = DockStyle.Fill;
+        dgvReturns.Location = new Point(0, 0);
+        dgvReturns.Margin = new Padding(3, 4, 3, 4);
+        dgvReturns.Name = "dgvReturns";
+        dgvReturns.RowHeadersWidth = 51;
+        dgvReturns.Size = new Size(1071, 720);
+        dgvReturns.TabIndex = 0;
+        dgvReturns.CellClick += dgvReturns_CellClick;
+        dgvReturns.SelectionChanged += dgvReturns_SelectionChanged;
+        // 
+        // pnlActions
+        // 
+        pnlActions.BackColor = Color.White;
+        pnlActions.Controls.Add(btnProcess);
+        pnlActions.Dock = DockStyle.Bottom;
+        pnlActions.Location = new Point(16, 739);
+        pnlActions.Margin = new Padding(3, 4, 3, 4);
+        pnlActions.Name = "pnlActions";
+        pnlActions.Padding = new Padding(9, 11, 9, 11);
+        pnlActions.Size = new Size(1071, 76);
+        pnlActions.TabIndex = 1;
+        // 
+        // btnProcess
+        // 
+        btnProcess.BackColor = Color.FromArgb(216, 90, 48);
+        btnProcess.Enabled = false;
+        btnProcess.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        btnProcess.ForeColor = Color.White;
+        btnProcess.Location = new Point(9, 11);
+        btnProcess.Margin = new Padding(3, 4, 3, 4);
+        btnProcess.Name = "btnProcess";
+        btnProcess.Size = new Size(171, 48);
+        btnProcess.TabIndex = 0;
+        btnProcess.Text = "⚙ Process Return";
+        btnProcess.UseVisualStyleBackColor = false;
+        btnProcess.Click += btnProcess_Click;
         // 
         // ReturnsControl
         // 
-        this.AutoScaleDimensions = new SizeF(7F, 15F);
-        this.AutoScaleMode = AutoScaleMode.Font;
-        this.BackColor = AppTheme.ContentBg;
-        this.Controls.Add(this.pnlContent);
-        this.Controls.Add(this.pnlTopBar);
-        this.Name = "ReturnsControl";
-        this.Size = new Size(965, 680);
-        this.pnlTopBar.ResumeLayout(false);
-        this.pnlTopBar.PerformLayout();
-        this.pnlContent.ResumeLayout(false);
-        this.pnlCards.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this.dgvReturns)).EndInit();
-        this.ResumeLayout(false);
+        AutoScaleDimensions = new SizeF(8F, 20F);
+        AutoScaleMode = AutoScaleMode.Font;
+        BackColor = Color.FromArgb(248, 247, 255);
+        Controls.Add(pnlContent);
+        Controls.Add(pnlTopBar);
+        Margin = new Padding(3, 4, 3, 4);
+        Name = "ReturnsControl";
+        Size = new Size(1103, 907);
+        pnlTopBar.ResumeLayout(false);
+        pnlTopBar.PerformLayout();
+        pnlContent.ResumeLayout(false);
+        pnlCards.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)dgvReturns).EndInit();
+        pnlActions.ResumeLayout(false);
+        ResumeLayout(false);
 
         AppTheme.StyleDataGridView(this.dgvReturns);
     }

@@ -71,8 +71,8 @@ partial class CustomerEditForm
         txtDistrict = new TextBox();
         lblCity = new Label();
         txtCity = new TextBox();
-        lblPassword = new Label();
         txtPassword = new TextBox();
+        lblPassword = new Label();
         pnlButtons = new FlowLayoutPanel();
         btnCancel = new Button();
         btnSave = new Button();
@@ -142,8 +142,8 @@ partial class CustomerEditForm
         tblForm.Controls.Add(txtDistrict, 1, 8);
         tblForm.Controls.Add(lblCity, 0, 9);
         tblForm.Controls.Add(txtCity, 1, 9);
-        tblForm.Controls.Add(lblPassword, 0, 10);
         tblForm.Controls.Add(txtPassword, 1, 10);
+        tblForm.Controls.Add(lblPassword, 0, 10);
         tblForm.Dock = DockStyle.Fill;
         tblForm.Location = new Point(18, 21);
         tblForm.Margin = new Padding(3, 4, 3, 4);
@@ -158,8 +158,8 @@ partial class CustomerEditForm
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
         tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
-        tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
-        tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 51F));
+        tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 42F));
+        tblForm.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
         tblForm.Size = new Size(535, 627);
         tblForm.TabIndex = 0;
         // 
@@ -386,7 +386,7 @@ partial class CustomerEditForm
         lblCity.Location = new Point(3, 459);
         lblCity.Name = "lblCity";
         lblCity.Padding = new Padding(0, 0, 9, 0);
-        lblCity.Size = new Size(208, 51);
+        lblCity.Size = new Size(208, 42);
         lblCity.TabIndex = 18;
         lblCity.Text = "City";
         lblCity.TextAlign = ContentAlignment.MiddleRight;
@@ -402,30 +402,29 @@ partial class CustomerEditForm
         txtCity.Size = new Size(315, 30);
         txtCity.TabIndex = 19;
         // 
-        // lblPassword
-        // 
-        lblPassword.Dock = DockStyle.Fill;
-        lblPassword.Font = new Font("Segoe UI", 9F);
-        lblPassword.ForeColor = Color.FromArgb(124, 58, 237);
-        lblPassword.Location = new Point(3, 510);
-        lblPassword.Name = "lblPassword";
-        lblPassword.Padding = new Padding(0, 0, 9, 0);
-        lblPassword.Size = new Size(208, 117);
-        lblPassword.TabIndex = 20;
-        lblPassword.Text = "Password";
-        lblPassword.TextAlign = ContentAlignment.MiddleRight;
-        // 
         // txtPassword
         // 
         txtPassword.BorderStyle = BorderStyle.FixedSingle;
-        txtPassword.Dock = DockStyle.Fill;
         txtPassword.Font = new Font("Segoe UI", 10F);
-        txtPassword.Location = new Point(217, 518);
+        txtPassword.Location = new Point(217, 509);
         txtPassword.Margin = new Padding(3, 8, 3, 8);
         txtPassword.Name = "txtPassword";
         txtPassword.PasswordChar = '*';
         txtPassword.Size = new Size(315, 30);
         txtPassword.TabIndex = 21;
+        // 
+        // lblPassword
+        // 
+        lblPassword.Font = new Font("Segoe UI", 9F);
+        lblPassword.ForeColor = Color.FromArgb(124, 58, 237);
+        lblPassword.ImageAlign = ContentAlignment.TopCenter;
+        lblPassword.Location = new Point(3, 501);
+        lblPassword.Name = "lblPassword";
+        lblPassword.Padding = new Padding(0, 0, 9, 0);
+        lblPassword.Size = new Size(208, 46);
+        lblPassword.TabIndex = 20;
+        lblPassword.Text = "Password";
+        lblPassword.TextAlign = ContentAlignment.MiddleRight;
         // 
         // pnlButtons
         // 

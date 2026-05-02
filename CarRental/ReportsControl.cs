@@ -17,6 +17,8 @@ public partial class ReportsControl : UserControl
     {
         InitializeComponent();
         Load += ReportsControl_Load;
+        DataRefreshNotifier.DataChanged += HandleDataChanged;
+        Disposed += (_, _) => DataRefreshNotifier.DataChanged -= HandleDataChanged;
     }
 
     private void ReportsControl_Load(object sender, EventArgs e)
@@ -37,6 +39,22 @@ public partial class ReportsControl : UserControl
 
         SetActiveTab("Revenue");
         LoadRevenue();
+    }
+
+    private void HandleDataChanged()
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (InvokeRequired)
+        {
+            BeginInvoke((Action)ReloadCurrentTab);
+            return;
+        }
+
+        ReloadCurrentTab();
     }
 
     private void btnTabRevenue_Click(object sender, EventArgs e)
@@ -223,7 +241,8 @@ public partial class ReportsControl : UserControl
         lblStat1Label.Text = "Overdue Rentals";
         lblStat2Val.Text = CountOverdueDays().ToString("N0");
         lblStat2Label.Text = "Total Late Days";
-        lblStat3Val.Text = CountEstimatedLateFees().ToString("C0");
+        // Force USD dollar sign instead of relying on system currency (was showing AED)
+        lblStat3Val.Text = "$" + CountEstimatedLateFees().ToString("N0");
         lblStat3Label.Text = "Estimated Fees";
     }
 

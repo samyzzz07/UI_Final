@@ -71,11 +71,11 @@ public class CustomersDB
             };
 
             cmd.Parameters.Add("@SSN", SqlDbType.Int).Value = ssn;
-            cmd.Parameters.Add("@Phone", SqlDbType.Int).Value = phone;
+            cmd.Parameters.Add("@PhoneNumber", SqlDbType.Int).Value = phone;
             cmd.Parameters.Add("@CName", SqlDbType.VarChar).Value = cName;
             cmd.Parameters.Add("@Birthdate", SqlDbType.DateTime).Value = birthdate;
             cmd.Parameters.Add("@Email", SqlDbType.VarChar).Value = email;
-            cmd.Parameters.Add("@DLNumber", SqlDbType.Int).Value = dlNumber;
+            cmd.Parameters.Add("@DriversLicenseNumber", SqlDbType.Int).Value = dlNumber;
             cmd.Parameters.Add("@HouseNo", SqlDbType.Int).Value = houseNo;
             cmd.Parameters.Add("@Street", SqlDbType.VarChar).Value = street;
             cmd.Parameters.Add("@District", SqlDbType.VarChar).Value = district;
@@ -84,6 +84,7 @@ public class CustomersDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {
@@ -112,11 +113,11 @@ public class CustomersDB
             };
 
             cmd.Parameters.Add("@SSN", SqlDbType.Int).Value = ssn;
-            cmd.Parameters.Add("@Phone", SqlDbType.Int).Value = phone;
+            cmd.Parameters.Add("@PhoneNumber", SqlDbType.Int).Value = phone;
             cmd.Parameters.Add("@CName", SqlDbType.VarChar).Value = cName;
             cmd.Parameters.Add("@Birthdate", SqlDbType.DateTime).Value = birthdate;
             cmd.Parameters.Add("@Email", SqlDbType.VarChar).Value = email;
-            cmd.Parameters.Add("@DLNumber", SqlDbType.Int).Value = dlNumber;
+            cmd.Parameters.Add("@DriversLicenseNumber", SqlDbType.Int).Value = dlNumber;
             cmd.Parameters.Add("@HouseNo", SqlDbType.Int).Value = houseNo;
             cmd.Parameters.Add("@Street", SqlDbType.VarChar).Value = street;
             cmd.Parameters.Add("@District", SqlDbType.VarChar).Value = district;
@@ -124,6 +125,7 @@ public class CustomersDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {
@@ -145,6 +147,7 @@ public class CustomersDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch (SqlException ex)
         {

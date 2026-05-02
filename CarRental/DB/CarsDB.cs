@@ -87,7 +87,8 @@ public class CarsDB
         string originCountry,
         string licensePlate,
         int dailyRate,
-        int mileage)
+        int mileage,
+        int supplierid)
     {
         try
         {
@@ -107,9 +108,11 @@ public class CarsDB
             cmd.Parameters.Add("@LicensePlate", SqlDbType.VarChar).Value = licensePlate;
             cmd.Parameters.Add("@DailyRate", SqlDbType.Int).Value = dailyRate;
             cmd.Parameters.Add("@Mileage", SqlDbType.Int).Value = mileage;
+            cmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value = supplierid;
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {
@@ -150,6 +153,7 @@ public class CarsDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch
         {
@@ -171,6 +175,7 @@ public class CarsDB
 
             conn.Open();
             cmd.ExecuteNonQuery();
+            DataRefreshNotifier.NotifyDataChanged();
         }
         catch (SqlException ex)
         {
@@ -198,6 +203,25 @@ public class CarsDB
         {
             using var conn = new SqlConnection(DBHelper.ConnStr);
             using var cmd = new SqlCommand("SELECT * FROM dbo.GetAvailableCars()", conn);
+            using var adapter = new SqlDataAdapter(cmd);
+            var table = new DataTable();
+
+            conn.Open();
+            adapter.Fill(table);
+            return table;
+        }
+        catch
+        {
+            throw;
+        }
+    }
+
+    public DataTable GetAllFamilies()
+    {
+        try
+        {
+            using var conn = new SqlConnection(DBHelper.ConnStr);
+            using var cmd = new SqlCommand("SELECT VehicleFamily, BrandName FROM Family ORDER BY BrandName", conn);
             using var adapter = new SqlDataAdapter(cmd);
             var table = new DataTable();
 
